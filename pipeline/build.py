@@ -23,14 +23,14 @@ S = requests.Session()
 def fred(sid):
     for attempt in range(4):
         try:
-            if KEY:
+            if KEY and attempt < 2:  # keyed API first; fall back to the keyless download if it keeps failing
                 r = S.get('https://api.stlouisfed.org/fred/series/observations',
-                          params={'series_id': sid, 'api_key': KEY, 'file_type': 'json'}, timeout=40)
+                          params={'series_id': sid, 'api_key': KEY, 'file_type': 'json'}, timeout=30)
                 r.raise_for_status()
                 obs = r.json()['observations']
                 s = pd.Series({pd.Timestamp(o['date']): (np.nan if o['value'] == '.' else float(o['value'])) for o in obs})
             else:
-                r = S.get('https://fred.stlouisfed.org/graph/fredgraph.csv', params={'id': sid}, timeout=40)
+                r = S.get('https://fred.stlouisfed.org/graph/fredgraph.csv', params={'id': sid}, timeout=30)
                 r.raise_for_status()
                 d = pd.read_csv(io.StringIO(r.text)); d.columns = ['date', 'v']
                 s = pd.Series(pd.to_numeric(d['v'], errors='coerce').values, index=pd.to_datetime(d['date']))
@@ -38,7 +38,7 @@ def fred(sid):
             return s.sort_index()
         except Exception as e:
             if attempt == 3: raise
-            print(f'retry {sid}: {e}'); time.sleep(3 * (attempt + 1))
+            print(f'retry {sid}: {e}', flush=True); time.sleep(3 * (attempt + 1))
 
 def main():
     ids = ['T10Y2Y','T10Y3M','UNRATE','U6RATE','SAHMREALTIME','ICSA','CCSA','CPIAUCSL','CPILFESL','PCEPILFE','PPIFIS',

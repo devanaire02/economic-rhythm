@@ -12,6 +12,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,7 +20,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r pipeline/requirements.txt
       - name: Pull FRED data and rebuild
-        run: python pipeline/build.py
+        run: python -u pipeline/build.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - name: Save the new data
