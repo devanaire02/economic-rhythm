@@ -1,0 +1,31 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: '7 11 * * *'      # every day, about 5–6 AM Chicago
+    - cron: '23 14 * * 1-5'   # weekdays, about 8–9 AM Chicago, after the 7:30 CT release window
+  workflow_dispatch: {}       # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r pipeline/requirements.txt
+      - name: Pull FRED data and rebuild
+        run: python pipeline/build.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - name: Save the new data
+        run: |
+          git config user.name "economic-rhythm-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json economic-rhythm-standalone.html
+          git diff --cached --quiet || git commit -m "Data refresh $(date -u +%Y-%m-%d)"
+          git push

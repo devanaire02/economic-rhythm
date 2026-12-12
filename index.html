@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Economic Rhythm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research desk's briefing book: calm, exact, every number sourced.
+   IDEA: a long-exposure photograph of the economy: one timeline, with today pinned to its history.
+   PICTURE: the S&P 500 since 1970 drawn across a deep-green hero, recessions as shadow; then live tiles.
+   COLOUR and TYPE: AAI house style: deep green, Fidelity-like green accent, gold; Source Serif 4 / IBM Plex Sans / Plex Mono labels.
+   LAYOUT: hero finding, pulse grid, story timeline, rhymes, earnings, setup, if-then; topic deep dives open full screen. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f7,#0e1317);--card:light-dark(#ffffff,#161d23);--ink:light-dark(#14212e,#e7edf2);--muted:light-dark(#526070,#9eabb8);
+--line:light-dark(#dce2e8,#2a333c);--grid:light-dark(#edf1f4,#20282f);--rec:light-dark(#e5eaef,#1f272e);--soft:light-dark(#eef6f0,#14271c);
+--hero:#003c1f;--g7:light-dark(#006622,#4cc07f);--gold:light-dark(#7a5a00,#e2b453);--band:light-dark(rgba(184,134,11,.14),rgba(226,180,83,.14));
+--s0:light-dark(#0a1f3d,#dbe4f0);--s1:light-dark(#006622,#1a7f4b);--s2:light-dark(#b8860b,#c4962a);--s3:light-dark(#5b21b6,#9074ee);--s4:light-dark(#c0392b,#ff7a6b);
+--gb:light-dark(#e3f1e7,#143524);--gf:light-dark(#00592b,#8fdcae);--wb:light-dark(#fbf1d6,#3a2e10);--wf:light-dark(#6e5100,#f0c766);--rb:light-dark(#fbe6e3,#3d1a16);--rf:light-dark(#a2281c,#ff9a8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:'Source Serif 4',Georgia,serif}.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,svg:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
+a{color:var(--g7)}html{scroll-padding-top:72px}
+.eyebrow{font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--g7)}
+h2.sec{font:600 clamp(26px,3vw,32px)/1.1 'Source Serif 4',Georgia,serif;margin:6px 0 6px;text-wrap:balance}h2.sec em,h1 em{font-style:italic;color:var(--g7)}
+.lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.good{background:var(--gb);color:var(--gf)}.watch{background:var(--wb);color:var(--wf)}.stress{background:var(--rb);color:var(--rf)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--hero);border-color:var(--hero);color:#fff}
+.seg{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font:13px 'IBM Plex Mono',monospace;min-height:36px}
+.seg[aria-pressed=true]{background:var(--soft);border-color:var(--g7);color:var(--g7)}
+.fig{position:relative}.fig svg{display:block;width:100%}
+section{padding-top:clamp(40px,5vw,64px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero .art{position:absolute;inset:auto 0 0 0;height:78%;width:100%;pointer-events:none;opacity:.9}
+.hero .art path.l{fill:none;stroke:#7fd3a0;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease-out .2s forwards;opacity:.55}
+.hero .art path.a{fill:url(#hg);opacity:.5}
+@keyframes draw{to{stroke-dashoffset:0}}
+.brand{display:flex;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.logo{width:32px;height:32px;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.hero h1{font:600 clamp(38px,5.4vw,60px)/1.04 'Source Serif 4',Georgia,serif;margin:28px 0 12px;max-width:760px;text-wrap:balance;position:relative}
+.hero h1 em{color:#9be2b6}
+.hero .sub{font:400 clamp(17px,1.6vw,20px)/1.5 'Source Serif 4',serif;color:#d4e9dc;max-width:700px;margin:0 0 22px;position:relative}
+.finding{position:relative;display:grid;gap:8px;margin:0 0 26px;max-width:860px}
+.finding div{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px}
+.finding .k{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:#a9cdb7;min-width:96px}
+.finding .t{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;color:#fff;cursor:pointer}
+.finding .t:hover{background:rgba(255,255,255,.2)}@media(max-width:600px){.finding .k{width:100%}}
+.hbar{position:relative;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:0 0 28px}
+.toggle{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.toggle button{border:0;background:transparent;color:#d4e9dc;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;min-height:40px}
+.toggle button[aria-pressed=true]{background:#fff;color:var(--hero)}
+.meta{font:12px 'IBM Plex Mono',monospace;color:#a9cdb7}
+nav.sn{position:relative;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.sn .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+nav.sn a{flex:none;text-decoration:none;font:500 13px 'IBM Plex Mono',monospace;color:var(--muted)}nav.sn a:hover{color:var(--g7)}
+@media(min-width:900px){nav.sn{position:sticky;top:0}}
+</style>
+<header class="hero">
+<svg class="art" id="heroArt" aria-hidden="true" preserveAspectRatio="none"></svg>
+<div class="wrap">
+<div class="brand">
+<span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003c1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span>
+<span class="serif" style="font-weight:600;font-size:17px">A.A.I. Research Intelligence</span>
+<span class="mono" style="margin-left:auto;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#a9cdb7">Macro Series · Economic Indicators</span>
+</div>
+<h1>The Economic <em>Rhythm</em></h1>
+<p class="sub">History doesn’t repeat, but it often rhymes. Where today’s numbers stand, how professionals read them, and what followed when the same setup appeared before.</p>
+<div class="finding" id="finding" aria-live="polite"><div><span class="k">Loading</span><span style="color:#d4e9dc">Pulling the latest data…</span></div></div>
+<div class="hbar">
+<div class="toggle" role="group" aria-label="View"><button id="vClient" aria-pressed="true">Client view</button><button id="vDetail" aria-pressed="false">Detail view</button></div>
+<span class="meta" id="through"></span>
+</div>
+</div>
+</header>
+<nav class="sn" aria-label="Sections"><div class="wrap"><a href="#pulse">The pulse</a><a href="#story">The story</a><a href="#rhymes">The rhymes</a><a href="#earnings">Earnings</a><a href="#today">Today’s setup</a><a href="#ifthen">If this, then that</a></div></nav>
+
+<main class="wrap" style="padding-bottom:48px">
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,214px),1fr));gap:12px}
+.tile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;display:flex;flex-direction:column;gap:6px;min-height:176px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.tile:hover{border-color:var(--g7);transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,60,31,.45)}
+.tile .top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.tile .lab{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.tile .val{font:600 clamp(26px,2.6vw,31px)/1.05 'Source Serif 4',serif}
+.tile .sub{font-size:13px;color:var(--muted);line-height:1.35}
+.tile svg{width:100%;height:30px;margin-top:auto}
+.tile .foot{display:flex;justify-content:space-between;gap:8px;width:100%;font:11px 'IBM Plex Mono',monospace;color:var(--muted)}
+</style>
+<section id="pulse">
+<div class="eyebrow">The pulse</div>
+<h2 class="sec">Where the numbers stand <em>today</em></h2>
+<p class="lead">Each card is computed from the latest release. Tap one for the full story: a larger chart, the chapters that shaped it, and what history says.</p>
+<div class="tiles" id="tiles"></div>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .k{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.rail{position:relative;height:32px;margin:0 52px 0 6px}
+.pin{position:absolute;top:2px;width:28px;height:28px;margin-left:-14px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center}
+.pin span{width:11px;height:11px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--card);transition:transform .12s}
+.pin:hover span,.pin.on span{transform:scale(1.5)}
+.clu{position:absolute;top:3px;height:26px;min-width:26px;margin-left:-13px;padding:0 7px;border-radius:999px;border:2px solid var(--s0);background:var(--card);font:500 12px 'IBM Plex Mono',monospace;color:var(--s0)}
+.readout{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:44px}
+.readout b{font-weight:600}.readout .m{font:500 13px 'IBM Plex Mono',monospace;color:var(--g7)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+.strip button{flex:none;width:196px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;scroll-snap-align:start}
+.strip button.on{border-color:var(--g7);background:var(--soft)}
+.strip .w{font:11px 'IBM Plex Mono',monospace;color:var(--muted);display:flex;align-items:center;gap:6px}
+.strip .w i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.strip .t{font-size:13px;font-weight:500;line-height:1.3}
+.go{border:0;background:var(--g7);color:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:600;min-height:40px}
+:root[data-theme=dark] .go{color:#08150e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:#08150e}}
+</style>
+<section id="story">
+<div class="eyebrow">The story</div>
+<h2 class="sec">More than fifty years on <em>one timeline</em></h2>
+<p class="lead">The S&amp;P 500 on top, with up to four indicators in their own panels underneath, recessions shaded. Tap a pin for the event, or anywhere on the chart for that month’s full dashboard.</p>
+<div class="card" style="padding:18px 18px 14px">
+<div class="ctl" id="indMenu"></div>
+<p style="margin:6px 0 0;font-size:12px;color:var(--muted)">Pick up to four. Each gets its own panel so different units never share an axis.</p>
+<div class="ctl" style="margin-top:12px" id="ranges"></div>
+<div class="legend" style="margin:14px 0 6px" id="legend"></div>
+<div class="ctl" style="margin:6px 0 2px" id="pinCtl"></div>
+<div class="rail" id="rail"></div>
+<div class="fig"><svg id="storySvg" tabindex="0" role="img"></svg></div>
+<div class="readout" id="readout"></div>
+<div style="margin-top:14px">
+<div class="ctl" style="margin-bottom:8px"><span class="eyebrow" id="stripTitle" style="color:var(--muted)"></span><button class="go" id="walk">Walk through these →</button></div>
+<div class="strip" id="strip"></div>
+</div>
+<div class="legend" style="margin-top:8px;font-size:12px" id="catLegend"></div>
+</div>
+</section>
+
+<style>
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.rcard{padding:18px;display:flex;flex-direction:column;gap:10px}
+.rcard h3{margin:0;font:600 21px/1.2 'Source Serif 4',serif}
+.eps{display:flex;flex-wrap:wrap;gap:6px}
+.ep{text-decoration:none;display:inline-flex;flex-direction:column;gap:1px;padding:7px 10px;border-radius:9px;border:1px solid var(--muted);color:var(--ink);background:var(--card);min-width:96px;font-size:12px;text-align:left}
+.ep b{font:500 12px 'IBM Plex Mono',monospace}.ep.yes{background:var(--s0);border-color:var(--s0);color:var(--card)}.ep.open{border-style:dashed;border-color:var(--s2)}
+</style>
+<section id="rhymes">
+<div class="eyebrow">The rhymes</div>
+<h2 class="sec">When this happened <em>before</em></h2>
+<p class="lead">Each chip is a past episode, counted from the data. Dark chips were followed by a recession; outlined ones weren’t. Tap one to replay it on the timeline. No signal has a perfect record, so the misses stay in.</p>
+<div class="rgrid" id="rhymeGrid"></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:14px}
+.stat{padding:14px 16px}.stat .n{font:600 clamp(26px,3vw,34px)/1.1 'Source Serif 4',serif}.stat .d{font-size:13px;color:var(--muted);margin-top:4px}
+</style>
+<section id="earnings">
+<div class="eyebrow">Stocks follow earnings</div>
+<h2 class="sec">Over decades, prices have tracked <em>profits</em></h2>
+<p class="lead">Mood moves markets month to month. Over longer stretches, the S&amp;P 500 has followed the earnings of the companies in it, with the price-to-earnings ratio doing the swinging in between.</p>
+<div class="stats" id="earnStats"></div>
+<div class="card" style="padding:18px 18px 14px">
+<div class="ctl" id="earnCtl"></div>
+<div class="legend" style="margin:12px 0 6px" id="earnLegend"></div>
+<div class="fig"><svg id="earnSvg" tabindex="0" role="img"></svg></div>
+<div class="readout" id="earnRead"></div>
+</div>
+</section>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tgrid ul{margin:10px 0 0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.board{display:grid;gap:8px;margin-top:10px}
+.board button{display:grid;grid-template-columns:80px 1fr;gap:2px 10px;align-items:center;text-align:left;border:0;background:transparent;padding:4px 0;font-size:14px}
+.board .pill{grid-row:span 2;text-align:center}.board .r{color:var(--muted);font-size:13px}
+</style>
+<section id="today">
+<div class="eyebrow">Today’s setup</div>
+<h2 class="sec">The rhyme worth <em>watching</em></h2>
+<p class="lead" id="todayLead"></p>
+<div class="tgrid">
+<div class="card" style="padding:18px"><div class="eyebrow" style="color:var(--rf)">Echoes of the past</div><ul id="similar"></ul></div>
+<div class="card" style="padding:18px"><div class="eyebrow">What’s different this time</div><ul id="different"></ul></div>
+<div class="card" style="padding:18px"><div class="eyebrow" style="color:var(--muted)">Signal board · live</div><div class="board" id="board"></div></div>
+</div>
+</section>
+
+<style>
+.ifwrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.ifwrap{grid-template-columns:1fr}}
+.iflist{display:flex;flex-direction:column;gap:8px}
+@media(max-width:820px){.iflist{flex-direction:row;overflow-x:auto;padding-bottom:6px}.iflist button{flex:none;width:220px}}
+.iflist button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;min-height:52px;font-size:15px;font-weight:500}
+.iflist button[aria-pressed=true]{border-color:var(--g7);background:var(--soft);box-shadow:inset 3px 0 0 var(--g7)}
+.iflist .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.flow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1fr);gap:0;align-items:stretch}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.flow{grid-template-columns:1fr}}
+.step{position:relative;padding:16px 18px;border-right:1px dashed var(--line)}
+.step:last-child{border-right:0}@media(max-width:1100px){.step{border-right:0;border-bottom:1px dashed var(--line)}}
+.step .eyebrow{margin-bottom:8px}.step p{margin:0;font-size:15px}
+.step ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.bars{display:grid;gap:7px;margin-top:10px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;font-size:13px}.bar .tr{grid-column:1/-1}
+.bar .tr{position:relative;height:14px;background:var(--grid);border-radius:3px}
+.bar .tr i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--s1)}.bar .tr i.neg{background:var(--s4)}
+.bar .tr .z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.bar b{font:500 12px 'IBM Plex Mono',monospace;text-align:right}
+.dots{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.dots span{display:flex;flex-direction:column;align-items:center;gap:4px;font:11px 'IBM Plex Mono',monospace;color:var(--muted)}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--s0)}.dots i.yes{background:var(--s0)}.dots i.open{border-style:dashed;border-color:var(--s2)}
+</style>
+<section id="ifthen">
+<div class="eyebrow">If this, then that</div>
+<h2 class="sec">What followed, and what investors <em>weighed</em></h2>
+<p class="lead">Pick a signal. Each panel shows what history recorded after it appeared, the trade-offs investors have weighed, and where the signal stands right now. Historical tendencies, not recommendations.</p>
+<div class="ifwrap"><div class="iflist" id="ifList" role="group" aria-label="Signals"></div><div class="card" id="ifFlow"></div></div>
+</section>
+
+<footer style="margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--muted);display:grid;gap:8px">
+<div><b style="color:var(--ink)">Sources.</b> Federal Reserve Bank of St. Louis (FRED), with data from the Bureau of Labor Statistics, Bureau of Economic Analysis, Federal Reserve Board, U.S. Treasury, Freddie Mac, Moody’s, ICE Data and the Energy Information Administration. S&amp;P 500 prices and earnings: Robert Shiller’s long-run monthly dataset (monthly averages). Recession dates: NBER. Event descriptions summarize public reporting.</div>
+<div>Historical context for education only. Not a forecast, an offer or a recommendation. Past patterns may not recur, and economic data is revised after release. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.</div>
+<div class="mono" id="built" style="font-size:12px"></div>
+</footer>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;animation:ovin .32s ease}
+@keyframes ovin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ovbar{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line)}
+.ovbar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.topics{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.topics button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;min-height:36px}
+.topics button[aria-pressed=true]{background:var(--hero);border-color:var(--hero);color:#fff}
+.back{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;min-height:40px;flex:none}
+.dhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin:22px 0 6px}
+.dhead .v{font:600 clamp(40px,6vw,58px)/1 'Source Serif 4',serif}
+.track{position:relative;height:44px;margin:4px 52px 0 6px}
+.track .ln{position:absolute;left:0;right:0;top:21px;height:2px;background:var(--line)}
+.track button{position:absolute;top:8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:2px solid var(--s2);background:var(--card);font:500 11px 'IBM Plex Mono',monospace;padding:0}
+.track button[aria-pressed=true]{background:var(--s2);color:#fff}
+.chap{animation:ovin .35s ease;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;padding:18px;margin-top:10px}
+@media(max-width:760px){.chap{grid-template-columns:1fr}}
+.chap h3{margin:0 0 4px;font:600 24px/1.15 'Source Serif 4',serif}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kv div{background:var(--bg);border-radius:10px;padding:10px 12px}.kv b{display:block;font:600 20px 'Source Serif 4',serif}.kv span{font-size:12px;color:var(--muted)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
+.egrid .card{padding:16px 18px}.egrid p{margin:6px 0 0;font-size:15px}
+.tray{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);z-index:41;background:var(--card);box-shadow:-14px 0 40px rgba(0,0,0,.2);overflow-y:auto;animation:trin .28s ease}
+@keyframes trin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(5,20,12,.35);border:0}
+.tray table{width:100%;border-collapse:collapse;font-size:14px}.tray td,.tray th{padding:7px 0;border-top:1px solid var(--line)}.tray th{border-top:0;font-size:12px;color:var(--muted);font-weight:500}
+.num{text-align:right;font:13px 'IBM Plex Mono',monospace;white-space:nowrap}
+</style>
+<div id="deep" hidden></div>
+<div id="trayHost"></div>
+
+<script id="snap" type="application/json"></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CAT = { Geopolitical: 'var(--s4)', Policy: 'var(--s1)', Financial: 'var(--s0)', Market: 'var(--s2)', Pandemic: 'var(--s3)' };
+const SLOT = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+const REL = { cpi: ['cpi','ppi'], ppi: ['ppi','cpi'], jobs: ['jobs','claims'], claims: ['claims','jobs'], sahm: ['jobs','claims'], gap: ['jobs','claims'], gdp: ['gdp','jobs'], vix: ['vix','credit'] };
+let D = null, N = 0;
+const ST = { mode: 'client', inds: ['curve'], from: 0, to: null, rk: 'all', evAll: false, hover: null, tray: null, deep: null, sig: 'inflation', earn: 'growth', ehover: null };
+
+const ml = (i) => { const m = D.months[i]; return MON[+m.slice(5) - 1] + ' ' + m.slice(0, 4); };
+const yr = (i) => D.months[i].slice(0, 4);
+const dstr = (s) => { const p = s.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; };
+const lastIdx = (k) => { const a = D.s[k]; for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return i; return -1; };
+const sg = (v, dp = 1, suf = '%') => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(dp) + suf;
+const fmt = (v, u, dp) => {
+  if (v == null || isNaN(v)) return '–';
+  if (u === '%') return (v < 0 ? '−' : '') + Math.abs(v).toFixed(dp ?? 1) + '%';
+  if (u === ' pts') return sg(v, dp ?? 2, '');
+  if (u === 'k') return Math.round(v).toLocaleString() + 'k';
+  if (u === '$') return '$' + v.toFixed(dp ?? 0);
+  if (u === 'x') return v.toFixed(1) + '×';
+  if (u === 'n') return Math.round(v).toLocaleString();
+  return v.toFixed(dp ?? 1);
+};
+const since = (k, i, dir) => { const a = D.s[k], v = a[i]; for (let j = i - 1; j >= 0; j--) { if (a[j] == null) continue; if (dir === 'high' ? a[j] >= v : a[j] <= v) return j; } return -1; };
+const extreme = (k, i) => { // "the highest since …" when that's at least two years back
+  const h = since(k, i, 'high'), l = since(k, i, 'low');
+  if (h < 0) return 'the highest since at least 1970'; if (i - h >= 24) return 'the highest since ' + ml(h);
+  if (l < 0) return 'the lowest since at least 1970'; if (i - l >= 24) return 'the lowest since ' + ml(l); return '';
+};
+const cap1 = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
+const median = (a) => { const v = a.filter((x) => x != null).sort((x, y) => x - y); return v[Math.floor(v.length / 2)]; };
+
+/* ---------- live tiles: values, statuses and "where it stands" lines computed from the data ---------- */
+function tileFor(id) {
+  const s = D.s, L = D.latest;
+  if (id === 'cpi') {
+    const i = lastIdx('cpi'), v = s.cpi[i], est = L.cpiEst.includes(i), cp = s.corepce[lastIdx('corepce')], ex = extreme('corepce', lastIdx('corepce'));
+    return { value: (est ? '~' : '') + v.toFixed(1) + '%', date: ml(i) + (est ? ' · est.' : ''), sub: 'Core PCE, the Fed’s gauge: ' + cp.toFixed(1) + '%',
+      status: cp > 3 ? 'stress' : cp > 2.5 ? 'watch' : 'good', label: cp > 2.5 ? 'Above target' : 'Near target',
+      now: `CPI inflation is ${est ? 'about ' : ''}${v.toFixed(1)}% over the past year (${ml(i)}), compared with ${s.cpi[i - 12] != null ? s.cpi[i - 12].toFixed(1) + '%' : 'n/a'} a year earlier. Core PCE, the Fed’s 2% target measure, is ${cp.toFixed(1)}%${ex ? ', ' + ex : ''}.${est ? ' The 12-month CPI rate is estimated because October 2025 prices were never collected during the government shutdown.' : ''}` };
+  }
+  if (id === 'ppi') {
+    const i = lastIdx('ppi'), v = s.ppi[i], ex = extreme('ppi', i), c = s.cpi[lastIdx('cpi')];
+    return { value: v.toFixed(1) + '%', date: ml(i), sub: ex ? cap1(ex) : 'Year ago: ' + s.ppi[i - 12].toFixed(1) + '%',
+      status: v > 5 ? 'stress' : v > 3 ? 'watch' : 'good', label: v > 5 ? 'Hot' : v > 3 ? 'Warm' : 'Cool',
+      now: `Producer prices are up ${v.toFixed(1)}% from a year ago (${ml(i)})${ex ? ', ' + ex : ''}, compared with about ${c.toFixed(1)}% for consumer prices. ${v > c ? 'Costs are rising faster in the pipeline than on store shelves.' : 'Pipeline costs are running below consumer inflation.'}` };
+  }
+  if (id === 'jobs') {
+    const i = lastIdx('unrate'), u = s.unrate[i], u6 = s.u6[i], pj = s.jobs[lastIdx('jobs')], j3 = (s.jobs[i] + s.jobs[i - 1] + s.jobs[i - 2]) / 3, sh = s.sahm[lastIdx('sahm')];
+    const st = sh >= 0.5 ? 'stress' : (sh >= 0.3 || j3 < 50) ? 'watch' : 'good';
+    return { value: u.toFixed(1) + '%', date: ml(i), sub: 'U-6: ' + u6.toFixed(1) + '% · payrolls ' + sg(pj, 0, 'k'),
+      status: st, label: sh >= 0.5 ? 'Sahm triggered' : st === 'watch' ? 'Cooling' : 'Solid',
+      now: `Unemployment is ${u.toFixed(1)}% (${ml(i)}); the broader U-6 measure is ${u6.toFixed(1)}%, a gap of ${(u6 - u).toFixed(1)} points. Payrolls changed by ${sg(pj * 1000, 0, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')} last month and averaged ${sg(j3, 0, 'k')} a month over three months. The Sahm Rule reads ${sg(sh, 2, '')} (it triggers at +0.50).` };
+  }
+  if (id === 'claims') {
+    const c = L.claims, r = c.avg4 / c.low52, st = r >= 1.2 ? 'stress' : r >= 1.1 ? 'watch' : 'good';
+    const old = c.since && +c.since.slice(-4) < +L.dataThrough.slice(0, 4) - 1;
+    return { value: Math.round(c.v / 1000) + 'k', date: 'Week of ' + dstr(c.date), sub: '4-week avg ' + Math.round(c.avg4 / 1000) + 'k' + (old ? ' · lowest since ' + c.since.slice(-4) : ''),
+      status: st, label: st === 'stress' ? 'Rising' : st === 'watch' ? 'Edging up' : 'Low',
+      now: `${c.v.toLocaleString()} people filed first-time claims the week of ${dstr(c.date)}${old ? ', the fewest since ' + c.since : ''}. The 4-week average is ${c.avg4.toLocaleString()}, ${r >= 1.1 ? Math.round((r - 1) * 100) + '% above' : 'close to'} its 52-week low of ${c.low52.toLocaleString()}. Continuing claims: ${(L.ccsa.v / 1e6).toFixed(2)} million.` };
+  }
+  if (id === 'curve') {
+    const c = L.curve, v = c.v, i = lastIdx('curve'), ago = s.curve[i - 3];
+    return { value: sg(v, 2, ''), date: dstr(c.date), sub: '10-yr minus 2-yr · ' + (c.since ? (c.dir === 'narrowing' ? 'narrowest' : 'widest') + ' since ' + c.since : c.dir + ' over 3 months'),
+      status: v < 0 ? 'stress' : v < 0.5 ? 'watch' : 'good', label: v < 0 ? 'Inverted' : v < 0.5 ? (c.dir === 'narrowing' ? 'Flattening' : 'Flat') : 'Normal',
+      now: `The 10-year Treasury yields ${L.y10.v.toFixed(2)}% and the 2-year ${L.y2.v.toFixed(2)}%, a spread of ${sg(v, 2, '')} points (${dstr(c.date)}). Three months ago the monthly average was ${sg(ago, 2, '')}. ${v < 0 ? 'The curve is inverted.' : 'It is positive, not inverted.'}` };
+  }
+  if (id === 'fed') {
+    const U = L.ffU.v, Lo = L.ffL.v, p6 = L.ffU.prev6, real = s.realff[lastIdx('realff')];
+    const dir = U > p6 ? 'Hiking' : U < p6 ? 'Cutting' : 'On hold';
+    return { value: Lo.toFixed(2) + '–' + U.toFixed(2) + '%', date: 'Since ' + dstr(L.ffU.changed), sub: 'Real rate after inflation: ' + sg(real, 1, ''),
+      status: dir === 'On hold' ? (real > 1.5 ? 'watch' : 'good') : 'watch', label: dir,
+      now: `The Fed’s target range is ${Lo.toFixed(2)}–${U.toFixed(2)}%, last changed ${dstr(L.ffU.changed)}; six months ago the top of the range was ${p6.toFixed(2)}%. After subtracting core PCE inflation, the real policy rate is about ${sg(real, 1, '')} points.` };
+  }
+  if (id === 'y10') {
+    const y = L.y10;
+    return { value: y.v.toFixed(2) + '%', date: dstr(y.date), sub: '52-week range ' + y.lo.toFixed(2) + '–' + y.hi.toFixed(2) + '%',
+      status: y.v >= 5.5 ? 'stress' : y.v >= 4.5 ? 'watch' : 'good', label: y.v >= 4.5 ? 'Elevated' : 'Moderate',
+      now: `The 10-year Treasury yields ${y.v.toFixed(2)}% (${dstr(y.date)}), within a 52-week range of ${y.lo.toFixed(2)}–${y.hi.toFixed(2)}% (high on ${dstr(y.hiDate)}). After inflation, the real 10-year yield is ${L.dfii10.v.toFixed(2)}%. The average 30-year mortgage rate is ${L.mort.v.toFixed(2)}%.` };
+  }
+  if (id === 'credit') {
+    const v = L.baa.v, md = median(s.baa);
+    return { value: v.toFixed(2), date: dstr(L.baa.date), sub: 'Long-run median ' + md.toFixed(2) + ' (since 1986)',
+      status: v > 3 ? 'stress' : v > 2.3 ? 'watch' : 'good', label: v > 3 ? 'Stressed' : v > 2.3 ? 'Widening' : 'Calm',
+      now: `Companies rated Baa pay ${v.toFixed(2)} points more than the 10-year Treasury to borrow (${dstr(L.baa.date)}), ${v < md ? 'below' : 'above'} the long-run median of ${md.toFixed(2)}. The high-yield spread is ${L.hy.v.toFixed(2)} points.` };
+  }
+  if (id === 'oil') {
+    const i = lastIdx('oil'), v = s.oil[i], y = s.oilyoy[i];
+    return { value: '$' + v.toFixed(0), date: ml(i) + ' avg', sub: (y >= 0 ? 'Up ' : 'Down ') + Math.abs(y).toFixed(0) + '% from a year ago',
+      status: y > 50 ? 'stress' : (y > 20 || y < -30) ? 'watch' : 'good', label: y > 50 ? 'Shock' : y > 20 ? 'Rising' : y < -30 ? 'Slump' : 'Steady',
+      now: `West Texas crude averaged $${v.toFixed(2)} a barrel in ${ml(i)}, ${y >= 0 ? 'up' : 'down'} ${Math.abs(y).toFixed(0)}% from a year earlier. ${y > 50 ? 'That is in the range of past oil shocks.' : ''}` };
+  }
+  if (id === 'gdp') {
+    const g = L.gdp, i = lastIdx('gdp'), prev = s.gdp[i - 3];
+    return { value: sg(g.v, 1), date: g.q, sub: 'Annualized, after inflation',
+      status: g.v < 0 ? 'stress' : g.v < 1.5 ? 'watch' : 'good', label: g.v < 0 ? 'Contracting' : g.v < 1.5 ? 'Slow' : g.v >= 3 ? 'Strong' : 'Solid',
+      now: `Real GDP grew at a ${g.v.toFixed(1)}% annualized pace in ${g.q}${prev != null ? ', after ' + prev.toFixed(1) + '% the quarter before' : ''}.` };
+  }
+  return null;
+}
+const TILES = () => D.ind.filter((x) => !x.chartOnly);
+const indOf = (id) => D.ind.find((x) => x.id === id);
+
+/* ---------- generic timeline: stacked panels on one time axis, drawn at real pixel size ---------- */
+function timeline(svg, o) {
+  const W = Math.max(300, svg.clientWidth || svg.parentNode.clientWidth), L = 6, R = 52, PW = W - L - R;
+  const from = o.from, to = o.to, span = Math.max(1, to - from);
+  const X = (i) => L + (i - from) / span * PW;
+  let y = 4, out = '', H;
+  const tops = o.panels.map((p) => { const t = y; y += p.h + 14; return t; });
+  H = y + 8; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+  const plotB = H - 22;
+  D.recs.forEach((r) => { if (r[1] < from || r[0] > to) return; const a = X(Math.max(r[0], from)), b = Math.min(L + PW, X(Math.min(r[1], to) + 1)); out += `<rect x="${a.toFixed(1)}" y="0" width="${Math.max(1, b - a).toFixed(1)}" height="${plotB}" fill="var(--rec)"/>`; });
+  (o.bands || []).forEach((b) => { if (b.b < from || b.a > to) return; const a = X(Math.max(b.a, from)), e = X(Math.min(b.b, to) + 1); out += `<rect x="${a.toFixed(1)}" y="0" width="${Math.max(2, e - a).toFixed(1)}" height="${plotB}" fill="var(--band)"/>`; if (b.label) out += `<text x="${((a + e) / 2).toFixed(1)}" y="${plotB - 6}" font-size="12" font-weight="600" font-family="IBM Plex Mono" text-anchor="middle" fill="var(--gold)">${esc(b.label)}</text>`; });
+  (o.evx || []).forEach((e) => { if (e.i < from || e.i > to) return; const x = X(e.i).toFixed(1); out += `<line x1="${x}" x2="${x}" y1="0" y2="${tops[0] + o.panels[0].h}" stroke="${e.color}" stroke-opacity=".4" stroke-dasharray="2 3"/>`; });
+  const geo = [];
+  o.panels.forEach((p, pi) => {
+    const t = tops[pi], h = p.h, keys = p.series.map((q) => q.k), capV = p.clamp;
+    let lo = Infinity, hi = -Infinity;
+    keys.forEach((k) => { const a = D.s[k]; for (let i = from; i <= to; i++) { let v = a[i]; if (v == null) continue; if (capV != null) v = Math.min(v, capV); if (p.log) v = Math.log(v); lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+    if (p.thr != null) { const tv = p.log ? Math.log(p.thr) : p.thr; lo = Math.min(lo, tv); hi = Math.max(hi, tv); }
+    if (!isFinite(lo)) { lo = 0; hi = 1; }
+    const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    const Y = (v) => t + h - ((p.log ? Math.log(v) : v) - lo) / (hi - lo) * h;
+    let ticks = [];
+    if (p.log) { const inR = (v) => Math.log(v) >= lo && Math.log(v) <= hi; ticks = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].filter(inR);
+      if (ticks.length < 3) ticks = [1, 1.5, 2, 3, 4, 5, 6, 7, 8].flatMap((m) => [m * 10, m * 100, m * 1000, m * 10000]).filter(inR).sort((a, b) => a - b);
+      if (ticks.length > 6) ticks = ticks.filter((v) => /^(1|5)/.test(String(v)));
+      if (h <= 150 && ticks.length > 3) ticks = ticks.filter((v) => /^10*$/.test(String(v))); }
+    else { const st = [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((x) => (hi - lo) / x <= (h < 140 ? 3 : 4)) || 2000; for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) ticks.push(Math.round(v * 1000) / 1000); }
+    ticks.forEach((v) => { const yy = Y(v).toFixed(1); out += `<line x1="${L}" x2="${L + PW}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${L + PW + 6}" y="${(+yy + 4).toFixed(1)}" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)">${esc(p.tick ? p.tick(v) : v.toLocaleString())}</text>`; });
+    if (p.thr != null) { const yy = Y(p.thr).toFixed(1); out += `<line x1="${L}" x2="${L + PW}" y1="${yy}" y2="${yy}" stroke="var(--s2)" stroke-width="1.5" stroke-dasharray="6 4"/>`; }
+    let drawn = 0;
+    p.series.forEach((q) => { const a = D.s[q.k]; let d = '', pen = false; for (let i = from; i <= to; i++) { let v = a[i]; if (v == null || (p.log && v <= 0)) { pen = false; continue; } if (capV != null) v = Math.min(v, capV); d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; drawn++; } out += `<path d="${d}" fill="none" stroke="${q.color}" stroke-width="${q.w || 1.8}" stroke-linejoin="round" ${q.dash ? 'stroke-dasharray="' + q.dash + '"' : ''}/>`; });
+    out += `<text x="${L + 6}" y="${t + 13}" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" letter-spacing=".8">${esc(p.title.toUpperCase())}</text>`;
+    if (!drawn) { const a0 = D.s[p.series[0].k].findIndex((v) => v != null); out += `<text x="${L + PW / 2}" y="${t + h / 2}" font-size="13" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--card)" stroke-width="5">No data in this window${a0 > to ? ' (this series starts in ' + yr(a0) + ')' : ''}</text>`; }
+    if (p.note) out += `<text x="${L + PW - 6}" y="${t + 13}" font-size="11" text-anchor="end" fill="var(--muted)">${esc(p.note)}</text>`;
+    if (pi < o.panels.length - 1) out += `<line x1="${L}" x2="${L + PW}" y1="${t + h + 7}" y2="${t + h + 7}" stroke="var(--line)"/>`;
+    geo.push({ Y, p, capV });
+  });
+  const ys = span / 12, step = ys > 40 ? 10 : ys > 16 ? 5 : ys > 7 ? 2 : 1, minGap = W < 520 ? 52 : 36; let lastX = -99;
+  for (let i = from; i <= to; i++) { const m = D.months[i]; if (m.slice(5) === '01' && (+m.slice(0, 4)) % step === 0) { const x = X(i); if (x - lastX < minGap) continue; lastX = x; const anc = x < L + 16 ? 'start' : x > L + PW - 16 ? 'end' : 'middle'; out += `<text x="${(anc === 'start' ? Math.max(x, L) : x).toFixed(1)}" y="${H - 6}" font-size="11" font-family="IBM Plex Mono" text-anchor="${anc}" fill="var(--muted)">${m.slice(0, 4)}</text>`; } }
+  if (o.mark) { const g = geo[0], v = D.s[o.mark.k][o.mark.i]; if (v != null) { const x = X(o.mark.i), yy = g.Y(g.capV != null ? Math.min(v, g.capV) : v), right = x > L + PW * 0.7; out += `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="6" fill="var(--s2)" stroke="var(--card)" stroke-width="2"/><text x="${(right ? x - 10 : x + 10).toFixed(1)}" y="${(yy < tops[0] + 24 ? yy + 18 : yy - 10).toFixed(1)}" font-size="13" font-weight="600" text-anchor="${right ? 'end' : 'start'}" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="4">${esc(o.mark.label)}</text>`; } }
+  if (o.hover != null && o.hover >= from && o.hover <= to) {
+    const x = X(o.hover).toFixed(1); out += `<line x1="${x}" x2="${x}" y1="0" y2="${plotB}" stroke="var(--ink)" stroke-opacity=".35"/>`;
+    geo.forEach((g) => g.p.series.forEach((q) => { let v = D.s[q.k][o.hover]; if (v == null) return; if (g.capV != null) v = Math.min(v, g.capV); out += `<circle cx="${x}" cy="${g.Y(v).toFixed(1)}" r="4.5" fill="${q.color}" stroke="var(--card)" stroke-width="2"/>`; }));
+  }
+  svg.innerHTML = out;
+  return { idx: (px) => Math.round(from + Math.min(1, Math.max(0, (px - L) / PW)) * span), L, R, PW, X };
+}
+const panelFor = (I, h) => ({ h, title: I.label, series: I.series.map((q, j) => ({ k: q.k, color: SLOT[j] })), thr: I.thr, clamp: I.clamp ? I.clamp[1] : null,
+  note: I.clampNote || '', tick: (v) => I.unit === '$' ? '$' + v : I.unit === 'k' ? v + 'k' : I.unit === '%' ? v + '%' : I.unit === ' pts' ? (v > 0 ? '+' : '') + v : String(v) });
+const spxPanel = (h, title) => ({ h, title: title || 'S&P 500 · log scale', log: true, series: [{ k: 'spx', color: 'var(--s0)', w: 1.8 }], tick: (v) => v.toLocaleString() });
+const small = () => innerWidth < 600;
+
+/* ---------- hero art ---------- */
+function drawHero() {
+  const svg = $('#heroArt'), W = svg.clientWidth || innerWidth, H = svg.clientHeight || 300, a = D.s.spx, n = N;
+  let lo = Infinity, hi = -Infinity; a.forEach((v) => { if (v) { lo = Math.min(lo, Math.log(v)); hi = Math.max(hi, Math.log(v)); } });
+  const X = (i) => i / (n - 1) * W, Y = (v) => H - 10 - (Math.log(v) - lo) / (hi - lo) * (H * 0.85);
+  let d = ''; a.forEach((v, i) => { if (v) d += (d ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); });
+  let rec = ''; D.recs.forEach((r) => { rec += `<rect x="${X(r[0]).toFixed(1)}" y="0" width="${Math.max(2, X(r[1] + 1) - X(r[0])).toFixed(1)}" height="${H}" fill="#ffffff" opacity=".05"/>`; });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f8f5a" stop-opacity=".35"/><stop offset="1" stop-color="#2f8f5a" stop-opacity="0"/></linearGradient></defs>${rec}<path class="a" d="${d}L${W} ${H}L0 ${H}Z"/><path class="l" pathLength="1" d="${d}"/>`;
+}
+
+/* ---------- hero finding + pulse tiles ---------- */
+function renderTop() {
+  const groups = { stress: [], watch: [], good: [] };
+  TILES().forEach((x) => { const t = tileFor(x.id); groups[t.status].push(x); });
+  const row = (k, lab) => groups[k].length ? `<div><span class="k">${lab}</span>${groups[k].map((x) => `<button class="t" data-deep="${x.id}">${esc(x.label)}</button>`).join('')}</div>` : '';
+  $('#finding').innerHTML = row('stress', 'Flashing') + row('watch', 'Worth watching') + row('good', 'Quiet');
+  $('#through').textContent = 'Data through ' + dstr(D.latest.dataThrough) + ' · refreshed ' + D.built;
+  $('#built').textContent = 'Built ' + D.built + ' · data through ' + dstr(D.latest.dataThrough) + ' · analyst notes dated ' + D.noteDate;
+  $('#tiles').innerHTML = TILES().map((x) => {
+    const t = tileFor(x.id), k = x.series[0].k, li = lastIdx(k), a = Math.max(0, li - 60), cp = x.clamp ? x.clamp[1] : Infinity;
+    let lo = Infinity, hi = -Infinity; for (let i = a; i <= li; i++) { const v = D.s[k][i]; if (v != null) { lo = Math.min(lo, Math.min(v, cp)); hi = Math.max(hi, Math.min(v, cp)); } }
+    let d = ''; for (let i = a; i <= li; i++) { const v = D.s[k][i]; if (v == null) continue; d += (d ? 'L' : 'M') + ((i - a) / (li - a) * 120).toFixed(1) + ' ' + (28 - (Math.min(v, cp) - lo) / ((hi - lo) || 1) * 26).toFixed(1); }
+    return `<button class="tile" data-deep="${x.id}" aria-label="${esc(x.label + ': ' + t.value + ', ' + t.label + '. Open the full story')}">
+      <span class="top"><span class="lab">${esc(x.label)}</span><span class="pill ${t.status}">${esc(t.label)}</span></span>
+      <span class="val">${esc(t.value)}</span><span class="sub">${esc(t.sub)}</span>
+      <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--s1)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+      <span class="foot"><span>${esc(t.date)}</span><span>${ST.mode === 'detail' ? esc(x.fred.split(' ')[0]) : '5 yrs'}</span></span></button>`;
+  }).join('');
+}
+
+/* ---------- the story ---------- */
+let storyGeo = null;
+function shownEvents() {
+  const to = ST.to ?? N - 1, rel = new Set(); ST.inds.forEach((id) => (REL[id] || [id]).forEach((t) => rel.add(t)));
+  const win = D.events.filter((e) => e.i >= ST.from && e.i <= to);
+  const relEv = win.filter((e) => e.tags.some((t) => rel.has(t)));
+  return { win, relEv, shown: ST.evAll ? win : relEv };
+}
+function renderStory() {
+  const to = ST.to ?? N - 1, menu = D.ind.filter((x) => ST.mode === 'detail' || !x.detailOnly || ST.inds.includes(x.id));
+  $('#indMenu').innerHTML = '<span class="k">Indicators</span>' + menu.map((x) => `<button class="chip" data-ind="${x.id}" aria-pressed="${ST.inds.includes(x.id)}">${esc(x.label)}</button>`).join('');
+  const RG = [['all', 'Since 1970', 0, N - 1], ['2000', 'Since 2000', D.months.indexOf('2000-01'), N - 1], ['gfc', '2005–2010', D.months.indexOf('2005-01'), D.months.indexOf('2010-12')], ['now', '2019–now', D.months.indexOf('2019-01'), N - 1]];
+  $('#ranges').innerHTML = '<span class="k">Window</span>' + RG.map((r) => `<button class="seg" data-rg="${r[2]},${r[3]},${r[0]}" aria-pressed="${ST.rk === r[0]}">${r[1]}</button>`).join('') + (ST.rk === 'custom' ? `<span class="mono" style="font-size:12px;color:var(--muted)">Showing ${yr(ST.from)}–${yr(to)}</span>` : '');
+  const sel = ST.inds.map(indOf);
+  $('#legend').innerHTML = `<span><i style="background:var(--s0)"></i>S&amp;P 500</span>` + sel.map((I) => I.series.map((q, j) => `<span><i style="background:${SLOT[j]}"></i>${esc(q.label)}</span>`).join('')).join('') + `<span><i style="background:var(--rec);height:12px;width:14px"></i>Recession</span>` + (sel.some((I) => I.thr != null) ? `<span><i style="background:none;border-top:2px dashed var(--s2);height:0"></i>Reference line</span>` : '');
+  const ev = shownEvents(), names = sel.map((I) => I.label).join(' + ');
+  $('#pinCtl').innerHTML = `<span class="k">Pins</span><button class="seg" data-ev="rel" aria-pressed="${!ST.evAll}">Tied to ${esc(names)} · ${ev.relEv.length}</button><button class="seg" data-ev="all" aria-pressed="${ST.evAll}">All events · ${ev.win.length}</button><span style="font-size:12px;color:var(--muted)">Numbered dots group events close together. Tap one to zoom in.</span>`;
+  drawStory();
+  // pins, grouped when they crowd
+  const X = (i) => (i - ST.from) / Math.max(1, to - ST.from) * 100, groups = [], selI = ST.tray && ST.tray.i, gapPct = small() ? 4.5 : 2.2;
+  ev.shown.forEach((e) => { const g = groups[groups.length - 1]; if (g && X(e.i) - X(g[g.length - 1].i) < gapPct) g.push(e); else groups.push([e]); });
+  $('#rail').innerHTML = groups.map((g, gi) => {
+    if (g.length === 1) { const e = g[0]; return `<button class="pin${selI === e.i ? ' on' : ''}" style="left:${X(e.i).toFixed(2)}%" data-m="${e.i}" aria-label="${esc(e.t + ', ' + ml(e.i))}" title="${esc(e.t + ' · ' + ml(e.i))}"><span style="background:${CAT[e.cat]}"></span></button>`; }
+    const a = g[0].i, b = g[g.length - 1].i;
+    return `<button class="clu" style="left:${X((a + b) / 2).toFixed(2)}%" data-zoom="${a},${b}" aria-label="${g.length} events, ${yr(a)}${a !== b ? '–' + yr(b) : ''}. Zoom in" title="${esc(g.map((e) => e.t).join(' · '))}">${g.length}</button>`;
+  }).join('');
+  $('#stripTitle').textContent = (ST.evAll ? 'All events' : 'Events tied to ' + names) + ' in this window · ' + ev.shown.length;
+  $('#walk').hidden = !ev.shown.length;
+  $('#strip').innerHTML = ev.shown.length ? ev.shown.map((e) => `<button data-m="${e.i}" class="${selI === e.i ? 'on' : ''}"><span class="w"><i style="background:${CAT[e.cat]}"></i>${ml(e.i)}</span><span class="t">${esc(e.t)}</span></button>`).join('') : `<p style="margin:0;font-size:14px;color:var(--muted)">No pinned events tied to ${esc(names)} in this window. Switch the pins to All events to see the rest.</p>`;
+  $('#catLegend').innerHTML = '<span class="mono" style="text-transform:uppercase;letter-spacing:1px">Pin colors</span>' + Object.keys(CAT).map((k) => `<span><i style="background:${CAT[k]};width:9px;height:9px;border-radius:50%"></i>${k}</span>`).join('');
+}
+
+function drawStory() {
+  const to = ST.to ?? N - 1, sel = ST.inds.map(indOf), ev = shownEvents(), names = sel.map((I) => I.label).join(' + ');
+  const svg = $('#storySvg'), panels = [spxPanel(small() ? 140 : 180)].concat(sel.map((I) => panelFor(I, small() ? 110 : 130)));
+  storyGeo = timeline(svg, { from: ST.from, to, panels, hover: ST.hover, evx: ev.shown.map((e) => ({ i: e.i, color: CAT[e.cat] })) });
+  svg.setAttribute('aria-label', `S&P 500 and ${names}, ${yr(ST.from)} to ${yr(to)}. Left and right arrows move through months; Enter opens that month.`);
+  const ri = ST.hover ?? Math.min(to, ...sel.map((I) => lastIdx(I.series[0].k)));
+  $('#readout').innerHTML = `<span class="m">${ml(ri)}</span><span>S&amp;P 500 <b>${fmt(D.s.spx[ri], 'n')}</b></span>` + sel.map((I) => I.series.map((q) => `<span>${esc(q.label)} <b>${fmt(D.s[q.k][ri], I.unit === 'k' ? 'k' : I.unit === '$' ? '$' : I.unit, I.unit === '$' ? 2 : undefined)}</b></span>`).join('')).join('') + (D.s.usrec[ri] === 1 ? '<span class="pill stress">In recession</span>' : '') + `<span style="margin-left:auto;font-size:12px;color:var(--muted)">${ST.hover != null ? 'Tap for that month’s full dashboard' : 'Latest · hover or use arrow keys to explore'}</span>`;
+}
+
+/* ---------- month tray ---------- */
+function openMonth(i, list) { ST.tray = { i, list: list || null }; renderTray(); if (!ST.deep) renderStory(); }
+function renderTray() {
+  const host = $('#trayHost');
+  if (!ST.tray) { host.innerHTML = ''; return; }
+  const i = ST.tray.i, ev = D.events.find((e) => e.i === i), s = D.s;
+  const list = ST.tray.list || (ev && shownEvents().shown.includes(ev) ? shownEvents().shown : D.events), li = ev ? list.indexOf(ev) : -1;
+  const pv = li > 0 ? list[li - 1] : null, nv = li >= 0 && li < list.length - 1 ? list[li + 1] : null;
+  const ROWS = [['S&P 500', 'spx', 'n'], ['Unemployment', 'unrate', '%'], ['CPI inflation', 'cpi', '%'], ['Core PCE inflation', 'corepce', '%'], ['Fed funds rate', 'ff', '%'], ['10-yr Treasury', 'y10', '%'], ['Yield curve (10y–2y)', 'curve', ' pts'], ['Oil (WTI)', 'oil', '$'], ['Corporate spread', 'baa', ' pts'], ['Jobless claims', 'claims', 'k'], ['S&P 500 P/E', 'pe', 'x']];
+  const nx = [];
+  if (i + 12 <= N - 1 && s.spx[i + 12] != null) {
+    const ch = (s.spx[i + 12] / s.spx[i] - 1) * 100; let lo = Infinity; for (let j = i; j <= i + 12; j++) if (s.spx[j] != null) lo = Math.min(lo, s.spx[j]);
+    const dd = (lo / s.spx[i] - 1) * 100;
+    nx.push('S&P 500 over the next 12 months: ' + sg(ch, 0) + (dd < -5 && dd < ch - 3 ? ', at one point ' + Math.abs(dd).toFixed(0) + '% lower' : '') + '.');
+    if (s.unrate[i + 12] != null) nx.push('Unemployment a year later: ' + s.unrate[i].toFixed(1) + '% → ' + s.unrate[i + 12].toFixed(1) + '%.');
+  } else nx.push('Too recent to show the following 12 months.');
+  const nr = D.recs.find((r) => r[0] - 1 >= i && r[0] - 1 <= i + 24), gap = nr ? nr[0] - 1 - i : 0;
+  nx.push(s.usrec[i] === 1 ? 'The economy was in a recession that month.' : nr ? (gap === 0 ? 'A recession began that month.' : `A recession began in ${ml(nr[0] - 1)}, ${gap} month${gap === 1 ? '' : 's'} later.`) : (i + 24 <= N - 1 ? 'No recession began within the next two years.' : 'No recession has begun since.'));
+  host.innerHTML = `<button class="scrim" data-close aria-label="Close panel"></button>
+  <aside class="tray" role="dialog" aria-modal="true" aria-labelledby="trT">
+   <div style="padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start">
+    <div style="flex:1"><div class="eyebrow">${ev ? esc(ev.cat) + ' · ' : 'Snapshot · '}${ml(i)}</div><h3 id="trT" class="serif" style="margin:6px 0 0;font-size:26px;line-height:1.15">${ev ? esc(ev.t) : ml(i)}</h3></div>
+    <button class="back" data-close aria-label="Close">✕</button></div>
+   <div style="padding:18px 20px 28px;display:grid;gap:16px">
+    ${ev ? `<div style="display:flex;gap:8px;align-items:center"><button class="back" style="flex:1;text-align:left;font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" ${pv ? `data-m="${pv.i}"` : 'disabled'}>← ${pv ? esc(pv.t) : 'Start'}</button><span class="mono" style="font-size:12px;color:var(--muted)">${li + 1} of ${list.length}</span><button class="back" style="flex:1;text-align:right;font-size:13px;border-color:var(--g7);color:var(--g7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" ${nv ? `data-m="${nv.i}"` : 'disabled'}>${nv ? esc(nv.t) : 'End'} →</button></div>
+    <p class="serif" style="margin:0;font-size:18px;line-height:1.55">${esc(ev.d)}</p>` : ''}
+    <div><div class="eyebrow" style="color:var(--muted);margin-bottom:4px">The dashboard that month vs today</div>
+    <table><thead><tr><th style="text-align:left">Indicator</th><th class="num">${ml(i)}</th><th class="num">Today</th></tr></thead><tbody>
+    ${ROWS.map((r) => { const li2 = lastIdx(r[1]); return `<tr><td>${r[0]}</td><td class="num" style="font-weight:600">${fmt(s[r[1]][i], r[2], r[2] === '$' ? 2 : undefined)}</td><td class="num" style="color:var(--muted)">${fmt(s[r[1]][li2], r[2], r[2] === '$' ? 2 : undefined)}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <div style="background:var(--bg);border-radius:12px;padding:12px 14px"><div class="eyebrow" style="color:var(--muted)">What came next</div><ul style="margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px">${nx.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+   </div></aside>`;
+  setTimeout(() => { const b = host.querySelector('.tray [data-close]'); b && b.focus(); }, 30);
+}
+
+/* ---------- rhymes ---------- */
+function renderRhymes() {
+  $('#rhymeGrid').innerHTML = D.rhymes.map((r) => `<div class="card rcard"><h3>${esc(r.title)}</h3><p style="margin:0;font-size:15px">${esc(r.summary)}</p>
+   <div class="eps">${r.eps.map((e) => `<a href="#story" class="ep ${e.out}" data-replay="${r.ind},${e.from},${e.to},${e.i}"><b>${yr(e.i)}</b>${esc(e.label)}</a>`).join('')}</div>
+   <p style="margin:auto 0 0;font-size:14px;color:var(--muted)">${esc(r.note)}</p></div>`).join('');
+}
+
+/* ---------- earnings ---------- */
+function renderEarn() {
+  const s = D.s, ie = lastIdx('eps'), p0 = s.spx[0], e0 = s.eps[0], yrs = ie / 12;
+  if (!s.spxIdx) { s.spxIdx = s.spx.map((v) => v == null ? null : v / p0 * 100); s.epsIdx = s.eps.map((v) => v == null ? null : v / e0 * 100); s.peCap = s.pe.map((v) => v == null ? null : Math.min(v, 45)); s.peMed = s.pe.map(() => median(s.pe)); }
+  const pm = s.spx[ie] / p0, em = s.eps[ie] / e0, pc = (Math.pow(pm, 1 / yrs) - 1) * 100, ec = (Math.pow(em, 1 / yrs) - 1) * 100, pe = s.pe[ie], md = median(s.pe), ey = (s.eps[ie] / s.eps[ie - 12] - 1) * 100;
+  const drops = D.recs.slice(-4).map((r) => { let pk = -1, pv = -Infinity; for (let j = Math.max(0, r[0] - 18); j <= Math.min(ie, r[0] + 12); j++) if (s.eps[j] != null && s.eps[j] > pv) { pv = s.eps[j]; pk = j; } let tv = Infinity; for (let j = pk; j <= Math.min(ie, pk + 36); j++) if (s.eps[j] != null) tv = Math.min(tv, s.eps[j]); return (tv / pv - 1) * 100; });
+  $('#earnStats').innerHTML = [
+    [pm.toFixed(0) + '×', `S&P 500 price since 1970 (about ${pc.toFixed(1)}% a year)`],
+    [em.toFixed(0) + '×', `S&P 500 earnings since 1970 (about ${ec.toFixed(1)}% a year)`],
+    [pe.toFixed(0) + '× vs ' + md.toFixed(0) + '×', `Price-to-earnings now (${ml(ie)}) vs its median since 1970. The gap is what investors pay extra for each dollar of profit.`],
+    [sg(ey, 0), `Earnings growth over the past year. In the last four recessions, reported earnings fell ${Math.abs(Math.round(Math.max(...drops)))}% to ${Math.abs(Math.round(Math.min(...drops)))}% from peak to low.`]
+  ].map((x) => `<div class="card stat"><div class="n">${esc(x[0])}</div><div class="d">${esc(x[1])}</div></div>`).join('');
+  $('#earnCtl').innerHTML = `<span class="k">View</span><button class="seg" data-earn="growth" aria-pressed="${ST.earn === 'growth'}">Price vs earnings</button><button class="seg" data-earn="pe" aria-pressed="${ST.earn === 'pe'}">Price-to-earnings</button>`;
+  const g = ST.earn === 'growth';
+  $('#earnLegend').innerHTML = g ? `<span><i style="background:var(--s0)"></i>S&amp;P 500 price</span><span><i style="background:var(--s1)"></i>S&amp;P 500 earnings</span><span>Both start at 100 in Jan 1970 · log scale</span><span><i style="background:var(--rec);height:12px;width:14px"></i>Recession</span>` : `<span><i style="background:var(--s1)"></i>Price ÷ trailing 12-month earnings</span><span><i style="background:none;border-top:2px dashed var(--s2);height:0"></i>Median since 1970: ${md.toFixed(1)}×</span>`;
+  drawEarn();
+}
+function drawEarn() {
+  const s = D.s, g = ST.earn === 'growth', ie = lastIdx('eps'), md = median(s.pe);
+  const panel = g ? { h: small() ? 240 : 320, title: 'Growth of 100 since 1970 · log scale', log: true, series: [{ k: 'spxIdx', color: 'var(--s0)' }, { k: 'epsIdx', color: 'var(--s1)' }], tick: (v) => v.toLocaleString() }
+    : { h: small() ? 240 : 320, title: 'Price-to-earnings ratio', series: [{ k: 'peCap', color: 'var(--s1)' }, { k: 'peMed', color: 'var(--s2)', dash: '6 4', w: 1.5 }], note: '2009 is off the chart: earnings collapsed, so the ratio spiked above 100', tick: (v) => v + '×' };
+  const svg = $('#earnSvg'), geo = timeline(svg, { from: 0, to: N - 1, panels: [panel], hover: ST.ehover });
+  svg.setAttribute('aria-label', g ? 'S&P 500 price and earnings since 1970, indexed to 100' : 'S&P 500 price-to-earnings ratio since 1970');
+  svg._geo = geo;
+  const ri = ST.ehover != null ? Math.min(ST.ehover, ie) : ie;
+  $('#earnRead').innerHTML = `<span class="m">${ml(ri)}</span><span>S&amp;P 500 <b>${fmt(s.spx[ri], 'n')}</b></span><span>Earnings (trailing 12 mo) <b>$${s.eps[ri] != null ? s.eps[ri].toFixed(2) : '–'}</b></span><span>P/E <b>${fmt(s.pe[ri], 'x')}</b></span>` + (D.s.usrec[ri] === 1 ? '<span class="pill stress">In recession</span>' : '');
+}
+
+/* ---------- today's setup ---------- */
+function renderToday() {
+  const T = {}; TILES().forEach((x) => { T[x.id] = tileFor(x.id); });
+  $('#todayLead').textContent = `Analyst view as of ${D.noteDate}: an oil shock, a Fed raising rates and inflation above target have shown up together before. How today lines up with those periods, and where it doesn’t. The signal board updates with every refresh.`;
+  $('#similar').innerHTML = D.setup.similar.map((t) => `<li>${esc(t)}</li>`).join('');
+  $('#different').innerHTML = D.setup.different.map((t) => `<li>${esc(t)}</li>`).join('');
+  const sh = D.s.sahm[lastIdx('sahm')];
+  const rows = [['curve', 'Yield curve'], ['sahm', 'Sahm Rule'], ['claims', 'Jobless claims'], ['credit', 'Credit spreads'], ['oil', 'Oil'], ['cpi', 'Inflation'], ['ppi', 'Producer prices'], ['fed', 'The Fed']];
+  const TAG = { good: 'Quiet', watch: 'Watch', stress: 'Flashing' };
+  $('#board').innerHTML = rows.map(([id, name]) => {
+    let st, read, open = id;
+    if (id === 'sahm') { st = sh >= 0.5 ? 'stress' : sh >= 0.3 ? 'watch' : 'good'; read = sg(sh, 2, '') + (sh >= 0.5 ? ', triggered' : ', not triggered'); open = 'jobs'; }
+    else { st = T[id].status; read = T[id].value + ' · ' + T[id].label.toLowerCase(); }
+    return `<button data-deep="${open}"><span class="pill ${st}">${TAG[st]}</span><b style="font-weight:600">${name}</b><span class="r">${esc(read)}</span></button>`;
+  }).join('');
+}
+
+/* ---------- if this, then that ---------- */
+function sigToday(g) {
+  const L = D.latest, s = D.s, t = (id) => tileFor(id);
+  switch (g.id) {
+    case 'inflation': { const c = t('cpi'), v = s.cpi[lastIdx('cpi')]; return [v > 5 ? 'stress' : v > 3 ? 'watch' : 'good', `CPI ${c.value}, core PCE ${s.corepce[lastIdx('corepce')].toFixed(1)}%: ${v > 5 ? 'above' : 'below'} the 5% line.`]; }
+    case 'curve': return [t('curve').status, `${sg(L.curve.v, 2, '')}: ${L.curve.v < 0 ? 'inverted' : 'positive, not inverted'}, and ${L.curve.dir}.`];
+    case 'sahm': { const v = s.sahm[lastIdx('sahm')]; return [v >= 0.5 ? 'stress' : v >= 0.3 ? 'watch' : 'good', `${sg(v, 2, '')}: ${v >= 0.5 ? 'triggered' : 'not triggered'}. Weekly claims ${Math.round(L.claims.v / 1000)}k.`]; }
+    case 'cuts': { const f = t('fed'); return ['watch', `The Fed is ${f.label === 'On hold' ? 'on hold' : f.label.toLowerCase()}: ${f.value}.`]; }
+    case 'oil': { const o = t('oil'); return [o.status, `${o.sub}, at ${o.value} a barrel.`]; }
+    case 'credit': { const c = t('credit'); return [c.status, `${c.value}: ${c.label.toLowerCase()}. ${c.sub}.`]; }
+    case 'earnings': { const ie = lastIdx('eps'), ey = (s.eps[ie] / s.eps[ie - 12] - 1) * 100; return [ey > 0 ? 'good' : 'watch', `Earnings ${sg(ey, 0)} from a year ago (${ml(ie)}); P/E ${s.pe[ie].toFixed(1)}×.`]; }
+  }
+  return ['watch', ''];
+}
+function vizHTML(g) {
+  if (g.viz === 'bars') {
+    const mx = Math.max(...g.items.map((x) => Math.abs(x.v))), neg = g.items.some((x) => x.v < 0);
+    return `<div class="bars">${g.items.map((x) => { const w = Math.abs(x.v) / mx * (neg ? 50 : 100); const left = neg ? (x.v < 0 ? 50 - w : 50) : 0;
+      return `<div class="bar"><span>${esc(x.label)}</span><b>${g.unit === '%' ? sg(x.v, 1) : x.v + (g.unit || '')}</b><span class="tr">${neg ? '<span class="z" style="left:50%"></span>' : ''}<i class="${x.v < 0 ? 'neg' : ''}" style="left:${left}%;width:${Math.max(1, w)}%"></i></span></div>`; }).join('')}</div>`;
+  }
+  return `<div class="dots">${g.items.map((x) => `<span><i class="${x.v}"></i>${esc(x.label)}</span>`).join('')}</div><p style="margin:10px 0 0;font-size:12px;color:var(--muted)">Filled: recession followed · hollow: it didn’t · dashed: still open</p>`;
+}
+function flowHTML(g) {
+  const [tone, today] = sigToday(g);
+  return `<div class="flow">
+   <div class="step"><div class="eyebrow">If</div><p class="serif" style="font-size:22px;line-height:1.2;font-weight:600">${esc(g.ifText)}</p></div>
+   <div class="step"><div class="eyebrow">Then, historically</div><p>${esc(g.then)}</p><div style="margin-top:12px;font-size:12px;color:var(--muted)">${esc(g.vizTitle)}</div>${vizHTML(g)}</div>
+   <div class="step"><div class="eyebrow">Trade-offs investors weighed</div><ul>${g.weigh.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>
+   <div class="step"><div class="eyebrow">Today · live</div><p><span class="pill ${tone}" style="margin-bottom:6px">${tone === 'stress' ? 'Flashing' : tone === 'watch' ? 'Watch' : 'Quiet'}</span></p><p>${esc(today)}</p>
+    <button class="back" style="margin-top:12px" data-deep="${g.topic}">Open the ${esc(indOf(g.topic).label.toLowerCase())} story →</button></div></div>`;
+}
+function renderIf() {
+  $('#ifList').innerHTML = D.signals.map((g) => { const [tone] = sigToday(g); return `<button data-sig="${g.id}" aria-pressed="${ST.sig === g.id}"><span class="dot" style="background:var(--${tone === 'stress' ? 'rf' : tone === 'watch' ? 'wf' : 'gf'})"></span>${esc(g.ifText)}</button>`; }).join('');
+  $('#ifFlow').innerHTML = flowHTML(D.signals.find((g) => g.id === ST.sig));
+}
+
+/* ---------- topic deep dive ---------- */
+let deepGeo = null, anim = null;
+function openDeep(id) {
+  ST.deep = { id, ch: -1, a: 0, b: N - 1, hover: null };
+  const host = $('#deep'); host.hidden = false; document.body.style.overflow = 'hidden'; renderDeep(true);
+  host.querySelector('.ov').scrollTop = 0; setTimeout(() => { const b = host.querySelector('.back'); b && b.focus(); }, 40);
+}
+function closeDeep() { ST.deep = null; $('#deep').hidden = true; $('#deep').innerHTML = ''; document.body.style.overflow = ''; }
+function chapterWin(I, k) { if (k < 0) return [0, N - 1]; const c = I.chapters[k]; return [Math.max(0, c.a - 6), Math.min(N - 1, c.b + 6)]; }
+function goChapter(k) {
+  const dd = ST.deep, I = indOf(dd.id); if (!I.chapters.length) return; k = Math.max(-1, Math.min(I.chapters.length - 1, k)); dd.ch = k;
+  const [ta, tb] = chapterWin(I, k), sa = dd.a, sb = dd.b, t0 = performance.now(), dur = RM ? 0 : 650;
+  cancelAnimationFrame(anim); renderDeep(false);
+  const stepF = (now) => { const p = dur ? Math.min(1, (now - t0) / dur) : 1, e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; dd.a = Math.round(sa + (ta - sa) * e); dd.b = Math.round(sb + (tb - sb) * e); drawDeepChart(); if (p < 1) anim = requestAnimationFrame(stepF); };
+  anim = requestAnimationFrame(stepF);
+}
+function chapterStats(I, c) {
+  const k = I.series[0].k, a = D.s[k], s = D.s.spx; let bi = -1;
+  for (let i = c.a; i <= c.b; i++) { if (a[i] == null) continue; if (bi < 0 || (c.stat === 'max' ? a[i] > a[bi] : a[i] < a[bi])) bi = i; }
+  let e = c.b; while (e > c.a && s[e] == null) e--;
+  let pk = s[c.a], dd = 0; for (let i = c.a; i <= e; i++) { if (s[i] == null) continue; pk = Math.max(pk, s[i]); dd = Math.min(dd, s[i] / pk - 1); }
+  const recs = D.recs.filter((r) => r[1] >= c.a && r[0] <= c.b).map((r) => ml(Math.max(0, r[0] - 1)).slice(0, 3) + ' ' + yr(Math.max(0, r[0] - 1)) + '–' + ml(r[1]).slice(0, 3) + ' ' + yr(r[1]));
+  return { bi, bv: bi >= 0 ? a[bi] : null, spx: (s[e] / s[c.a] - 1) * 100, dd: dd * 100, recs, e };
+}
+function drawDeepChart() {
+  const dd = ST.deep; if (!dd) return; const I = indOf(dd.id), svg = $('#deepSvg'); if (!svg) return;
+  const c = dd.ch >= 0 ? I.chapters[dd.ch] : null, st = c ? chapterStats(I, c) : null;
+  const unitF = (v) => fmt(v, I.unit === 'k' ? 'k' : I.unit === '$' ? '$' : I.unit, I.unit === '$' ? 0 : undefined);
+  deepGeo = timeline(svg, { from: dd.a, to: dd.b, hover: dd.hover,
+    panels: [panelFor(I, small() ? 230 : 320), spxPanel(small() ? 80 : 100, 'S&P 500')],
+    bands: c ? [{ a: c.a, b: c.b }] : I.chapters.map((x, j) => ({ a: x.a, b: x.b, label: String(j + 1) })),
+    mark: c && st.bi >= 0 ? { k: I.series[0].k, i: st.bi, label: (c.stat === 'max' ? 'Peak ' : 'Low ') + unitF(st.bv) + ' · ' + ml(st.bi) } : null });
+  const ri = dd.hover ?? (c ? st.bi : lastIdx(I.series[0].k));
+  const r = $('#deepRead'); if (r) r.innerHTML = `<span class="m">${ml(ri)}</span>` + I.series.map((q) => `<span>${esc(q.label)} <b>${unitF(D.s[q.k][ri])}</b></span>`).join('') + `<span>S&amp;P 500 <b>${fmt(D.s.spx[ri], 'n')}</b></span>` + (D.s.usrec[ri] === 1 ? '<span class="pill stress">In recession</span>' : '');
+}
+function renderDeep(first) {
+  const prevOv = $('#deep .ov'), sc = prevOv ? prevOv.scrollTop : 0;
+  const dd = ST.deep, I = indOf(dd.id), t = tileFor(I.id), detail = ST.mode === 'detail';
+  const c = dd.ch >= 0 ? I.chapters[dd.ch] : null, st = c ? chapterStats(I, c) : null, g = D.signals.find((x) => x.id === I.signal);
+  const unitF = (v) => fmt(v, I.unit === 'k' ? 'k' : I.unit === '$' ? '$' : I.unit, I.unit === '$' ? 0 : undefined);
+  const pos = (i) => (i / (N - 1) * 100).toFixed(2);
+  $('#deep').innerHTML = `<div class="ov" ${first ? '' : 'style="animation:none"'} role="dialog" aria-modal="true" aria-labelledby="dT">
+  <div class="ovbar"><div class="wrap"><button class="back" data-closedeep>← Dashboard</button><div class="topics">${TILES().map((x) => `<button data-deep="${x.id}" aria-pressed="${x.id === I.id}">${esc(x.label)}</button>`).join('')}</div></div></div>
+  <div class="wrap" style="padding-bottom:56px">
+   <div class="dhead"><div style="flex:1 1 420px"><div class="eyebrow">${esc(I.theme)} · ${esc(t.date)}</div><h2 id="dT" class="sec" style="font-size:clamp(32px,4.4vw,48px);margin:6px 0 0">${esc(I.label === 'Jobs' ? 'Jobs & unemployment' : I.label)}</h2></div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="v">${esc(t.value)}</span><span class="pill ${t.status}" style="font-size:13px">${esc(t.label)}</span></div></div>
+   <p style="margin:6px 0 18px;max-width:860px;font-size:17px">${esc(t.now)}</p>
+   <div class="card" style="padding:16px 16px 12px">
+    <div class="legend" style="margin-bottom:6px">${I.series.map((q, j) => `<span><i style="background:${SLOT[j]}"></i>${esc(q.label)}</span>`).join('')}<span><i style="background:var(--s0)"></i>S&amp;P 500 (log)</span><span><i style="background:var(--rec);height:12px;width:14px"></i>Recession</span>${I.chapters.length ? `<span><i style="background:var(--band);height:12px;width:14px"></i>Chapter</span>` : ''}</div>
+    <div class="fig"><svg id="deepSvg" tabindex="0" role="img" aria-label="${esc(I.label)} and the S&amp;P 500 over time"></svg></div>
+    <div class="readout" id="deepRead"></div>
+   </div>
+   ${I.chapters.length ? `<div style="margin-top:26px"><div class="ctl" style="justify-content:space-between"><div><div class="eyebrow">The story in ${I.chapters.length} chapters</div><div class="serif" style="font-size:22px;font-weight:600;margin-top:2px">${c ? 'Chapter ' + (dd.ch + 1) + ' of ' + I.chapters.length : 'Full history'}</div></div>
+     <div class="ctl"><button class="seg" data-ch="-1" aria-pressed="${dd.ch < 0}">Full history</button><button class="back" data-ch="${dd.ch - 1}" ${dd.ch < 0 ? 'disabled' : ''} aria-label="Previous chapter">←</button><button class="go" data-ch="${dd.ch + 1}" ${dd.ch >= I.chapters.length - 1 ? 'disabled' : ''}>${dd.ch < 0 ? 'Start the story →' : 'Next chapter →'}</button></div></div>
+    <div class="track"><span class="ln"></span>${I.chapters.map((x, j) => `<button style="left:${pos((x.a + x.b) / 2)}%" data-ch="${j}" aria-pressed="${dd.ch === j}" aria-label="Chapter ${j + 1}: ${esc(x.t)}" title="${esc(x.t)}">${j + 1}</button>`).join('')}</div>
+    ${c ? `<div class="card chap"><div><div class="eyebrow" style="color:var(--gold)">${yr(c.a)}–${yr(Math.min(c.b, N - 1))}</div><h3>${esc(c.t)}</h3><p class="serif" style="margin:8px 0 0;font-size:18px;line-height:1.55">${esc(c.d)}</p></div>
+      <div class="kv"><div><b>${st.bv != null ? unitF(st.bv) : '–'}</b><span>${c.stat === 'max' ? 'Peak' : 'Low'} · ${st.bi >= 0 ? ml(st.bi) : ''}</span></div><div><b>${sg(st.spx, 0)}</b><span>S&amp;P 500, ${yr(c.a)} to ${ml(st.e)}</span></div><div><b>${st.dd < -0.5 ? sg(st.dd, 0) : 'None'}</b><span>Worst S&amp;P drop within the chapter</span></div><div><b style="font-size:15px">${st.recs.length ? esc(st.recs.join(', ')) : 'None'}</b><span>Recession</span></div></div></div>`
+      : `<div class="card" style="padding:16px 18px;margin-top:10px"><ol style="margin:0;padding-left:20px;display:grid;gap:6px">${I.chapters.map((x, j) => `<li><button class="back" style="border:0;padding:4px 0;min-height:0;font-weight:500;text-align:left" data-ch="${j}">${yr(x.a)}–${yr(Math.min(x.b, N - 1))}: ${esc(x.t)}</button></li>`).join('')}</ol></div>`}</div>` : ''}
+   <div class="egrid">
+    <div class="card"><div class="eyebrow" style="color:var(--muted)">What it is</div><p>${esc(I.what)}</p></div>
+    <div class="card"><div class="eyebrow" style="color:var(--muted)">Why the pros watch it</div><p>${esc(I.why)}</p></div>
+    <div class="card"><div class="eyebrow" style="color:var(--muted)">History’s rhythm</div><p>${esc(I.rhythm)}</p></div>
+    <div class="card" style="background:var(--soft)"><div class="eyebrow">Analyst note · ${esc(D.noteDate)}</div><p>${esc(I.now)}</p></div>
+   </div>
+   ${g ? `<div style="margin-top:22px"><div class="eyebrow">If this, then that</div><div class="card" style="margin-top:8px">${flowHTML(g)}</div></div>` : ''}
+   ${detail ? `<div class="card" style="margin-top:18px;padding:16px 18px;border-style:dashed"><div class="eyebrow" style="color:var(--s3)">Under the hood</div><p style="margin:6px 0">${esc(I.hood)}</p><div class="mono" style="font-size:12px;color:var(--muted)">FRED: ${esc(I.fred)}</div></div>` : `<p style="font-size:13px;color:var(--muted);margin-top:16px">Switch to Detail view for series IDs, revisions and caveats.</p>`}
+   <button class="go" style="margin-top:18px" data-compare="${I.id}">Compare it with others on the main timeline →</button>
+  </div></div>`;
+  if (!first) $('#deep .ov').scrollTop = sc;
+  drawDeepChart();
+}
+
+/* ---------- render all ---------- */
+function renderAll() { renderTop(); renderStory(); renderRhymes(); renderEarn(); renderToday(); renderIf(); drawHero(); }
+
+/* ---------- events ---------- */
+function setMode(m) { ST.mode = m; $('#vClient').setAttribute('aria-pressed', m === 'client'); $('#vDetail').setAttribute('aria-pressed', m === 'detail'); if (m === 'client') ST.inds = ST.inds.filter((id) => !indOf(id).detailOnly); if (!ST.inds.length) ST.inds = ['curve']; renderTop(); renderStory(); if (ST.deep) renderDeep(); }
+$('#vClient').onclick = () => setMode('client'); $('#vDetail').onclick = () => setMode('detail');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
+  if (d.deep) { if (ST.tray) { ST.tray = null; renderTray(); } if (ST.deep) { ST.deep = { id: d.deep, ch: -1, a: 0, b: N - 1, hover: null }; renderDeep(false); $('#deep .ov').scrollTop = 0; } else openDeep(d.deep); return; }
+  if (d.closedeep != null) { closeDeep(); return; }
+  if (d.close != null) { ST.tray = null; renderTray(); if (!ST.deep) renderStory(); return; }
+  if (d.m) { openMonth(+d.m, ST.tray && ST.tray.list); return; }
+  if (d.ind) { const id = d.ind, on = ST.inds.includes(id); if (on && ST.inds.length > 1) ST.inds = ST.inds.filter((x) => x !== id); else if (!on) { ST.inds = ST.inds.concat(id); if (ST.inds.length > 4) ST.inds.shift(); } renderStory(); return; }
+  if (d.rg) { const [a, z, k] = d.rg.split(','); ST.from = +a; ST.to = +z; ST.rk = k; ST.hover = null; renderStory(); return; }
+  if (d.ev) { ST.evAll = d.ev === 'all'; renderStory(); return; }
+  if (d.zoom) { const [a, z] = d.zoom.split(',').map(Number), mid = (a + z) / 2, half = Math.max(18, (z - a) / 2 + 12); ST.from = Math.max(0, Math.round(mid - half)); ST.to = Math.min(N - 1, Math.round(mid + half)); ST.rk = 'custom'; ST.hover = null; renderStory(); return; }
+  if (d.replay) { const [id, a, z, h] = d.replay.split(','); ST.inds = [id]; ST.from = +a; ST.to = +z; ST.rk = 'custom'; ST.hover = +h; renderStory(); return; }
+  if (d.earn) { ST.earn = d.earn; ST.ehover = null; renderEarn(); return; }
+  if (d.sig) { ST.sig = d.sig; renderIf(); return; }
+  if (d.ch != null && ST.deep) { goChapter(+d.ch); return; }
+  if (d.compare) { const id = d.compare; closeDeep(); if (!ST.inds.includes(id)) { ST.inds = ST.inds.concat(id); if (ST.inds.length > 4) ST.inds.shift(); } ST.from = 0; ST.to = null; ST.rk = 'all'; renderStory(); $('#story').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
+});
+$('#walk').onclick = () => { const s = shownEvents().shown; if (s.length) openMonth(s[0].i, s); };
+const hoverOn = (svg, getGeo, set, redraw, click) => {
+  svg.addEventListener('pointermove', (e) => { const g = getGeo(); if (!g) return; const r = svg.getBoundingClientRect(); const i = g.idx(e.clientX - r.left); if (set(i)) redraw(); });
+  svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && set(null)) redraw(); });
+  svg.addEventListener('click', (e) => { const g = getGeo(); if (!g) return; const r = svg.getBoundingClientRect(); click(g.idx(e.clientX - r.left)); });
+  svg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); set('step:' + (e.key === 'ArrowRight' ? 1 : -1)); redraw(); } else if (e.key === 'Enter') { click(null); } });
+};
+function step(cur, dir, lo, hi) { return Math.min(hi, Math.max(lo, (cur ?? hi) + dir)); }
+hoverOn($('#storySvg'), () => storyGeo,
+  (i) => { const to = ST.to ?? N - 1; if (typeof i === 'string') { ST.hover = step(ST.hover, +i.slice(5), ST.from, to); return true; } if (i === ST.hover) return false; ST.hover = i; return true; },
+  () => drawStory(), (i) => openMonth(i ?? ST.hover ?? (ST.to ?? N - 1)));
+hoverOn($('#earnSvg'), () => $('#earnSvg')._geo,
+  (i) => { if (typeof i === 'string') { ST.ehover = step(ST.ehover, +i.slice(5), 0, N - 1); return true; } if (i === ST.ehover) return false; ST.ehover = i; return true; },
+  () => drawEarn(), (i) => openMonth(i ?? ST.ehover ?? lastIdx('eps')));
+document.addEventListener('pointermove', (e) => { if (!ST.deep || !deepGeo) return; const svg = $('#deepSvg'); if (!svg || !svg.contains(e.target)) return; const r = svg.getBoundingClientRect(), i = deepGeo.idx(e.clientX - r.left); if (i !== ST.deep.hover) { ST.deep.hover = i; drawDeepChart(); } });
+document.addEventListener('click', (e) => { if (!ST.deep || !deepGeo) return; const svg = $('#deepSvg'); if (!svg || !svg.contains(e.target)) return; const r = svg.getBoundingClientRect(), i = deepGeo.idx(e.clientX - r.left), I = indOf(ST.deep.id);
+  if (ST.deep.ch < 0) { const k = I.chapters.findIndex((c) => i >= c.a && i <= c.b); if (k >= 0) { goChapter(k); return; } } openMonth(i, null); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { if (ST.tray) { ST.tray = null; renderTray(); if (!ST.deep) renderStory(); } else if (ST.deep) closeDeep(); return; }
+  if (ST.deep && !ST.tray && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('#deepSvg')) { const I = indOf(ST.deep.id); if (I.chapters.length) { e.preventDefault(); goChapter(ST.deep.ch + (e.key === 'ArrowRight' ? 1 : -1)); } }
+  if (ST.deep && e.target.closest && e.target.closest('#deepSvg') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); ST.deep.hover = step(ST.deep.hover, e.key === 'ArrowRight' ? 1 : -1, ST.deep.a, ST.deep.b); drawDeepChart(); }
+});
+let rz, lastW = 0; const ro = new ResizeObserver(() => { const w = document.documentElement.clientWidth; if (w === lastW) return; lastW = w; clearTimeout(rz); rz = setTimeout(() => { if (!D) return; renderStory(); renderEarn(); drawHero(); if (ST.deep) drawDeepChart(); }, 120); }); ro.observe(document.body);
+
+/* ---------- load: data.json beside the page (refreshed daily), else the snapshot inside this file ---------- */
+const boot = (d) => { D = d; N = d.months.length; renderAll(); };
+fetch('data.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(boot).catch(() => {
+  try { const t = $('#snap').textContent.trim(); if (!t) throw 0; boot(JSON.parse(t)); }
+  catch (_) { $('#finding').innerHTML = '<div><span class="k">No data</span><span style="color:#d4e9dc">Couldn’t load data.json. Open the page from its web link, or use the standalone copy.</span></div>'; }
+});
+}
+</script>
+</body>
+</html>
