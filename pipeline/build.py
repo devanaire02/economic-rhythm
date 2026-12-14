@@ -122,7 +122,7 @@ def main():
     P = pack(months)
     built = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     out = dict(built=built, noteDate=P['noteDate'], months=months, s=ser, recs=recs, latest=lat, ind=P['ind'], events=P['events'],
-               rhymes=P['rhymes'], setup=P['setup'], signals=P['signals'])
+               rhymes=P['rhymes'], setup=P['setup'], signals=P['signals'], recNotes=P['recNotes'])
     js = json.dumps(out, separators=(',', ':'), ensure_ascii=False)
     with open(os.path.join(ROOT, 'data.json'), 'w', encoding='utf-8') as f: f.write(js)
     page = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()

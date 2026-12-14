@@ -5,7 +5,7 @@
 
 Repacks pipeline/content.py onto the current data.json and writes a standalone copy of the
 page with that data inside. data.json itself is not changed: the daily build does that.
-Check the result with:  node tests/check.mjs <out.html>
+Check the result with:  node tests/check.cjs <out.html>
 """
 import json, os, sys
 

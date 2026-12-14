@@ -6,11 +6,11 @@ An AAI Research Intelligence macro dashboard. FRED data refreshes itself every m
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The page: five tabs (The rhythm, Rhymes, If this then that, Earnings, The indicators). It loads `data.json` from the same folder. Fonts are built in, so it makes no other outside requests. |
+| `index.html` | The page: five tabs (The indicators, The rhythm, Rhymes, If this then that, Earnings). It opens on The indicators and loads `data.json` from the same folder. Fonts are built in, so it makes no other outside requests. |
 | `data.json` | All the data, rebuilt by the refresh job four times a day. |
 | `economic-rhythm-standalone.html` | One file with the data inside it. Double-click it to open it offline or email it. It's current as of the last refresh. |
 | `pipeline/build.py` | Pulls every series from FRED plus the long-run S&P 500 file, computes the indicators, and writes the two files above. |
-| `pipeline/content.py` | All the words: indicator explanations, chapters, events, rhymes, if-then signals and dated analyst notes. |
+| `pipeline/content.py` | All the words: indicator explanations, chapters, events, rhymes and their hover notes, a line on each recession, if-then signals and dated analyst notes. |
 | `pipeline/pack.py`, `pipeline/preview.py` | Pack the words the way the page reads them; preview edited notes without a data download. |
 | `tests/check.cjs` | Offline check of a built page (see below). |
 | `.github/workflows/refresh.yml` | Runs the build four times a day, and right after a change to the notes or the page is merged. |
@@ -37,6 +37,7 @@ An AAI Research Intelligence macro dashboard. FRED data refreshes itself every m
 - **"Today's setup" lists:** each item in "Echoes of the past / What's different" shows only while the data supports it (oil up sharply, the curve still positive, layoffs still low and so on), so an item drops off by itself when it stops being true.
 - **Dated analyst notes:** the "why" behind the numbers (events, drivers, revisions), one or two sentences per topic, plus new event pins. They live in `pipeline/content.py`, with the date at the top (`NOTE_DATE`). The page shows each note with its date and adds "may be out of date" once the data is more than 45 days newer than the note.
 - **Signal cut-offs:** every "Flashing" and "Worth watching" line sits in one block near the top of the script in `index.html` (look for `Signal rules`). The Detail view shows each rule in words.
+- **Rhymes hover cards and recession stories:** hovering a Rhymes dot shows one hand-written line on what happened (`RHYME_NOTES` in `content.py`) plus figures worked out from the data: the signal's most extreme reading, the S&P 500 over the next 12 months, and when a recession began. On Earnings, hovering the chart shows any month, and each grey recession band lifts and opens a drawer with one hand-written line on its cause (`RECESSION_NOTES`) and computed figures: the S&P 500's fall and recovery, earnings, the price-to-earnings ratio and unemployment. A new dot or recession gets its computed figures straight away; its hand-written line stays empty until one is added.
 
 ## Monthly notes draft
 
@@ -49,12 +50,11 @@ The task never merges, never pushes to `main` and never changes anything but `co
     python3 pipeline/preview.py /tmp/er-preview.html     # repacks content.py onto today's data.json; no download
     node tests/check.cjs /tmp/er-preview.html            # offline check at 1720x1440 and 1366x768
 
-The check steps every tab and Present beat, opens every indicator and signal, prints every note and fact line, and fails on a page error, an outside request, "undefined"/"NaN", banned wording (will, should, need, must, Fidelity, PWM) or a text box that overflows. It needs Playwright (on the Mac, set `NODE_PATH` to a folder whose `node_modules` has it).
-- **Signal cut-offs:** every "Flashing" and "Worth watching" line sits in one block near the top of the script in `index.html` (look for `Signal rules`). The Detail view shows each rule in words.
+The check steps every tab and Present beat, opens every indicator, signal, Rhymes hover card and recession drawer, prints every note and fact line, and fails on a page error, an outside request, "undefined"/"NaN", banned wording (will, should, need, must, Fidelity, PWM) or a text box that overflows. It needs Playwright (on the Mac, set `NODE_PATH` to a folder whose `node_modules` has it).
 
 ## Presenting
 
-The rhythm, Rhymes, Earnings and The indicators each have a **Present** button that steps through the tab a beat at a time, with a caption for each beat. → / Space / Page Down go forward, ← / Page Up go back, and F or Esc jumps to the full view. Presentation clickers work too. On Earnings and The indicators, pressing → starts presenting. If this, then that steps the same way on its own.
+The rhythm, Rhymes, Earnings and The indicators each have a **Present** button that steps through the tab a beat at a time, with a caption for each beat. → / Space / Page Down go forward, ← / Page Up go back, and F or Esc jumps to the full view. Presentation clickers work too. On Earnings and The indicators, pressing → starts presenting. If this, then that shows all four panels for a signal at once; → and ← move from one signal to the next.
 
 ## Data notes
 

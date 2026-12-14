@@ -3,7 +3,7 @@
 Shared by build.py (the daily data build) and preview.py (a quick preview of edited notes
 that needs no data download), so both always produce the same thing.
 """
-from content import IND, EVENTS, RHYMES, SETUP, TAGS, CHAPTERS, SIGNALS, TOPIC_SIGNAL, NOTE_DATE
+from content import IND, EVENTS, RHYMES, SETUP, TAGS, CHAPTERS, SIGNALS, TOPIC_SIGNAL, NOTE_DATE, RHYME_NOTES, RECESSION_NOTES
 
 
 def pack(months):
@@ -19,7 +19,7 @@ def pack(months):
     ev = [{'i': mi[m], 'm': m, 't': t, 'cat': c, 'd': d, 'tags': TAGS.get(m, '').split()} for m, t, c, d in EVENTS if m in mi]
     rh = []
     for r in RHYMES:
-        y = dict(r); y['eps'] = [{'i': mi[a], 'label': b, 'out': c, 'from': mi[f], 'to': mi.get(t, last)} for a, b, c, f, t in r['eps'] if a in mi]
+        y = dict(r); y['eps'] = [{'i': mi[a], 'label': b, 'out': c, 'from': mi[f], 'to': mi.get(t, last), 'why': RHYME_NOTES.get(r['id'], {}).get(a, '')} for a, b, c, f, t in r['eps'] if a in mi]
         rh.append(y)
     sig = [dict(g, items=[{'label': a, 'v': v} for a, v in g['items']]) for g in SIGNALS]
-    return dict(noteDate=NOTE_DATE, ind=ind, events=ev, rhymes=rh, setup=SETUP, signals=sig)
+    return dict(noteDate=NOTE_DATE, ind=ind, events=ev, rhymes=rh, setup=SETUP, signals=sig, recNotes=RECESSION_NOTES)

@@ -13,6 +13,9 @@
 #     Conditions: oilShock fedHiking ppiAhead y10High curveInverted claimsRising creditWide
 #     sahmRising claimsLow creditCalm curvePositive growthStrong (defined as COND in index.html).
 #   EVENTS, CHAPTERS, RHYMES: history. An end month of 'now' keeps a stretch running to the latest month.
+#   RHYME_NOTES: one line on each dot of the Rhymes tab, shown on hover (keyed by rhyme id, then dot month).
+#   RECESSION_NOTES: one line on each recession, shown in the Earnings tab's recession drawer
+#     (keyed by the first month the data marks as recession).
 #
 # The page flags the note "(may be out of date)" once the data is 45 days newer than NOTE_DATE.
 # Framing rules: historical context, never "will / need / should"; no advice.
@@ -169,6 +172,48 @@ RHYMES = [
        ('2021-03','No (rebound)','no','2019-06','2023-06'),('2026-04','Open question','open','2024-06','now')],
   note='The 2017 and 2021 spikes were rebounds from crashes. 2026’s is a supply shock, like 1973, 1979 and 1990.'),
 ]
+
+# ---- one line on each Rhymes dot, shown when hovering it: {rhyme id: {dot month: what happened}}
+RHYME_NOTES = {
+ 'curve': {
+  '1978-09': 'The Fed was raising rates to fight inflation that kept climbing through the late 1970s.',
+  '1989-01': 'The Fed had raised rates through 1988 to keep inflation from taking off again.',
+  '1998-06': 'A brief, shallow inversion. After Russia’s default and the LTCM hedge-fund collapse, the Fed cut rates three times that fall, and the expansion carried on.',
+  '2000-02': 'The Fed was raising rates into the peak of the dot-com boom.',
+  '2006-02': 'Seventeen straight Fed hikes from 2004 to 2006 flattened the curve as the housing boom peaked.',
+  '2022-07': 'The fastest Fed hikes since the 1980s brought the longest inversion on record, and the economy kept growing.'},
+ 'sahm': {
+  '1974-03': 'The OPEC oil embargo had tipped the economy into recession a few months earlier.',
+  '1980-04': 'Interest rates near 20% and short-lived credit controls hit spending.',
+  '1990-11': 'The oil spike after Iraq invaded Kuwait came on top of a squeeze on bank lending.',
+  '2001-06': 'The dot-com bust: business investment fell and tech layoffs spread.',
+  '2008-04': 'The housing bust was turning into the financial crisis.',
+  '2020-04': 'COVID shutdowns brought the fastest job losses on record.',
+  '2024-07': 'Unemployment rose mostly because more people were looking for work, not because of layoffs.'},
+ 'oil': {
+  '1974-01': 'The OPEC embargo after the October 1973 war roughly quadrupled oil prices.',
+  '1979-08': 'The Iranian Revolution cut supply, and oil more than doubled.',
+  '1987-07': 'A rebound after oil’s 1986 crash, not a supply shock.',
+  '1990-09': 'Iraq invaded Kuwait in August; oil more than doubled within two months.',
+  '1999-08': 'A rebound from the 1998 crash, helped by OPEC output cuts.',
+  '2002-12': 'A strike in Venezuela and the run-up to the Iraq war.',
+  '2007-11': 'Strong demand from China and a weak dollar pushed oil toward $100. It peaked near $147 in July 2008.',
+  '2017-01': 'A rebound from the 2014–16 oil crash.',
+  '2021-03': 'A rebound from the 2020 COVID crash, when oil briefly traded below zero.',
+  '2026-04': 'War with Iran began February 28 and tanker traffic through the Strait of Hormuz collapsed.'},
+}
+
+# ---- one line on each recession, shown in the Earnings tab's recession drawer: {first recession month in the data: cause}
+RECESSION_NOTES = {
+ '1970-01': 'The Fed tightened to cool late-1960s inflation, and a mild recession followed.',
+ '1973-12': 'The OPEC oil embargo quadrupled oil prices, and high inflation and a deep slump arrived together.',
+ '1980-02': 'The Fed pushed rates toward 20% to fight inflation, and short-lived credit controls hit spending.',
+ '1981-08': 'The Fed held rates high to break inflation. Unemployment reached 10.8%, then a post-war high.',
+ '1990-08': 'Oil spiked after Iraq invaded Kuwait, on top of a squeeze on bank and real-estate lending.',
+ '2001-04': 'The dot-com bust cut business investment, and the September 11 attacks deepened the slump.',
+ '2008-01': 'The housing bust became a global financial crisis, the deepest downturn since the 1930s.',
+ '2020-03': 'COVID shutdowns. At two months, the shortest recession on record.',
+}
 
 SETUP = dict(
  similar=[('oilShock', 'An oil supply shock tied to war in the Middle East (1973, 1979, 1990)'),

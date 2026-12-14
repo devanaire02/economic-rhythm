@@ -125,6 +125,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec .today .k { font-size: .76rem; color: var(--side-muted); }
 .rec.axis { min-height: 1.8rem; height: 1.8rem; border-bottom: 0; }
 .rec.axis .today { background: none; }
+.rec.axis .hint { font-size: .8rem; color: var(--muted); align-self: center; }
 .cmp { margin: 1.4rem 0 0 var(--pad); flex: 1; display: flex; flex-direction: column; min-height: 22rem; }
 .cmp-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-right: var(--pad); margin-bottom: .5rem; }
 .cmp-title h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, .9vw + .8rem, 1.8rem); }
@@ -186,7 +187,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .step.now p.ctx { font-family: var(--ui); font-size: clamp(.95rem, .25vw + .8rem, 1.1rem); line-height: 1.5; color: rgba(255,255,255,.88); }
 .viz { flex: 1; min-height: 9rem; display: flex; flex-direction: column; justify-content: center; gap: .55rem; }
 .viz .t { font-size: .84rem; color: var(--muted); }
-.bar { display: grid; grid-template-columns: minmax(7rem, 9rem) 1fr; align-items: center; gap: .8rem; font-size: .92rem; }
+.bars { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .55rem .9rem; font-size: .92rem; }
+.bar { display: contents; } /* every row shares one grid, so the tracks line up and get all the room the labels leave */
 .bar .track { position: relative; height: 1.9rem; }
 .bar .track i { position: absolute; top: .25rem; height: 1.4rem; border-radius: .2rem; transition: width .8s var(--ease), left .8s var(--ease); }
 .bar .track b { position: absolute; top: .3rem; font-weight: 700; font-variation-settings: "wdth" 80; font-size: 1.05rem; white-space: nowrap; }
@@ -199,7 +201,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ift-nav { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; grid-column: 2; margin-top: .8rem; }
 
 /* ═════ Door 4 · Earnings ═════ */
-.earn { flex: 1; display: grid; grid-template-rows: 1fr auto; padding: 0 var(--pad) 1rem; min-height: 30rem; }
+.earn { flex: 1; display: grid; grid-template-rows: 1fr auto auto; padding: 0 var(--pad) 1rem; min-height: 30rem; }
 .earn .chart { position: relative; min-height: 24rem; }
 .earn svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .earn svg text { font-family: var(--ui); font-size: .76rem; fill: var(--muted); }
@@ -238,7 +240,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet .sh-chart text { font-family: var(--ui); font-size: .74rem; fill: var(--muted); }
 .chap { display: flex; gap: .4rem; flex-wrap: wrap; }
 .chap button { border: 1px solid var(--rule); background: var(--panel); border-radius: 99rem; padding: .3rem .75rem; font-size: .82rem; }
-.chap button[aria-pressed="true"] { border-color: var(--down); background: var(--then); color: var(--watch-ink); font-weight: 600; }
+.earn .rbar button.lit, .chap button[aria-pressed="true"] { border-color: var(--down); background: var(--then); color: var(--watch-ink); font-weight: 600; }
 .chap-note { margin: 0; font-size: .95rem; line-height: 1.5; min-height: 3rem; }
 .q4 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .q4 div { background: var(--panel); border: 1px solid var(--rule); border-radius: .8rem; padding: 1rem 1.2rem; }
@@ -265,6 +267,37 @@ body.presenting .pbtn, body.presenting .ctl .chips { display: none; }
 body.presenting #d-rhymes .rec svg { height: clamp(4.8rem, 5.5vh, 6.3rem); }
 .fresh { animation: fadein .65s var(--ease) both; }
 @keyframes fadein { from { opacity: 0; } }
+/* Hover cards: Rhymes dots and the Earnings chart */
+.hcard { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; width: max-content; max-width: 23rem; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: .75rem; box-shadow: 0 22px 44px -22px rgba(15,24,64,.55); padding: .85rem 1.05rem .9rem; font-size: .9rem; line-height: 1.45; opacity: 0; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease; }
+.hcard.on { opacity: 1; transform: none; }
+.hcard h4 { margin: 0; font-size: 1rem; font-weight: 600; }
+.hcard .chip { display: inline-flex; align-items: center; margin-top: .4rem; font-size: .8rem; font-weight: 600; padding: .12rem .6rem; border-radius: 99rem; background: var(--then); color: var(--watch-ink); border: 1px solid transparent; }
+.hcard .chip.no { background: #eef1f7; color: var(--ink); }
+.hcard .chip.open { background: #fff; border: 1px dashed var(--down); }
+.hcard p { margin: .5rem 0 0; }
+.hcard dl { display: grid; grid-template-columns: auto auto; gap: .25rem 1.4rem; margin: .55rem 0 0; }
+.hcard dt { color: var(--muted); }
+.hcard dd { margin: 0; font-weight: 700; text-align: right; white-space: nowrap; }
+.hcard dd .m { font-weight: 400; color: var(--muted); margin-left: .35rem; }
+.hcard .tfoot { margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .86rem; }
+.hcard .tfoot b { color: var(--ink); font-weight: 600; }
+.rec .dot { cursor: default; outline: none; }
+.rec .dot .halo { fill: none; stroke: var(--down); stroke-width: 2; opacity: 0; transition: opacity .2s ease; }
+.rec .dot.no .halo { stroke: var(--ink); }
+.rec .dot:hover .halo, .rec .dot:focus-visible .halo { opacity: .5; }
+#cap2 { display: grid; flex: 1 1 auto; max-width: 104ch; }
+#cap2 > p { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+#cap2 > p.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.earn svg .rband { opacity: .06; transition: opacity .25s ease; }
+.earn svg .rband.on { opacity: .2; }
+.earn svg .hov { pointer-events: none; }
+.earn .rbar { align-items: center; padding: .75rem 0 .25rem; }
+.earn .rbar > span { font-size: .86rem; color: var(--muted); margin-right: .35rem; }
+.chap button:hover { border-color: var(--down); }
+#rsheet .sh-chart { height: clamp(16rem, 40vh, 34rem); }
+.rs-src { margin: 0; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.btn:disabled { opacity: .4; cursor: default; }
+@media print { .hcard, .earn .rbar { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print { .topbar, .nav, .chips, .pctl, .ift-nav, .cmp-cap .row, .scrim, .sheet { display: none !important; } .view { animation: none !important; } }
 </style>
@@ -277,7 +310,7 @@ body.presenting #d-rhymes .rec svg { height: clamp(4.8rem, 5.5vh, 6.3rem); }
     <span class="name">A.A.I. Research Intelligence<span>· The Economic Rhythm</span></span>
   </div>
   <nav class="doors" aria-label="Sections">
-    <button class="door" data-door="rhythm">The rhythm</button><button class="door" data-door="rhymes">Rhymes</button><button class="door" data-door="ift">If this, then that</button><button class="door" data-door="earn">Earnings</button><button class="door" data-door="lib">The indicators</button>
+    <button class="door" data-door="lib">The indicators</button><button class="door" data-door="rhythm">The rhythm</button><button class="door" data-door="rhymes">Rhymes</button><button class="door" data-door="ift">If this, then that</button><button class="door" data-door="earn">Earnings</button>
   </nav>
   <div class="seg" role="group" aria-label="View"><button id="vClient" aria-pressed="true">Client</button><button id="vDetail" aria-pressed="false">Detail</button></div>
 </header>
@@ -314,7 +347,7 @@ body.presenting #d-rhymes .rec svg { height: clamp(4.8rem, 5.5vh, 6.3rem); }
   <div class="cmp" id="cmpwrap">
     <div class="cmp-title"><div><h2>Today’s setup, next to the times it rhymed</h2><p id="cmpsub">Step through each episode with → or click a column.</p></div></div>
     <div id="cmp" style="flex:1;display:flex;flex-direction:column"></div>
-    <div class="cmp-cap"><p id="cap2"></p><div class="row" style="display:flex;gap:.4rem;align-items:center"><button class="btn" id="p2">←</button><button class="btn primary" id="n2">Next →</button></div></div>
+    <div class="cmp-cap"><div id="cap2" aria-live="polite"></div><div class="row" style="display:flex;gap:.4rem;align-items:center"><button class="btn" id="p2">←</button><button class="btn primary" id="n2">Next →</button></div></div>
   </div>
   <div class="foot" id="f2"></div>
 </section>
@@ -329,7 +362,7 @@ body.presenting #d-rhymes .rec svg { height: clamp(4.8rem, 5.5vh, 6.3rem); }
   <div class="ift">
     <div class="iflist" id="iflist"></div>
     <div class="steps" id="steps"></div>
-    <div class="ift-nav"><span class="keys" id="k3"></span><button class="btn" id="p3">←</button><button class="btn primary" id="n3">Next →</button><button class="btn" id="a3">Full view</button></div>
+    <div class="ift-nav"><span class="keys" id="k3"></span><button class="btn" id="p3" aria-label="Previous signal">←</button><button class="btn primary" id="n3">Next signal →</button></div>
   </div>
   <div class="foot" id="f3"></div>
 </section>
@@ -341,7 +374,7 @@ body.presenting #d-rhymes .rec svg { height: clamp(4.8rem, 5.5vh, 6.3rem); }
     <h1 class="headline">Over decades, stock prices have followed <i>earnings</i>.</h1>
     <p class="lead">The S&amp;P 500’s price and its companies’ earnings, both set to 1 in January 1970, on a log scale. The gap between the lines is the price-to-earnings ratio doing the swinging.</p>
   </div></div>
-  <div class="earn"><div class="chart"><svg id="earn" role="img" aria-label="S&amp;P 500 price and earnings since 1970"></svg></div><div class="stats" id="es"></div></div>
+  <div class="earn"><div class="chart"><svg id="earn" role="img" aria-label="S&amp;P 500 price and earnings since 1970"></svg></div><div class="chap rbar" id="erb"></div><div class="stats" id="es"></div></div>
   <div class="foot" id="f4"></div>
 </section>
 
@@ -375,6 +408,20 @@ body.presenting #d-rhymes .rec svg { height: clamp(4.8rem, 5.5vh, 6.3rem); }
     <div class="hood detail-only"><h3>Under the hood</h3><p id="qHood" style="margin:0 0 .5rem"></p><div id="qIds"></div></div>
   </div>
 </aside>
+<aside class="sheet" id="rsheet" aria-label="Recession story" aria-hidden="true">
+  <div class="sh-top">
+    <div class="eb"><span id="rsEb"></span><button class="close" id="rsX">Close · Esc</button></div>
+    <h2 id="rsT"></h2><div class="v" id="rsV"></div>
+  </div>
+  <div class="sh-body">
+    <div class="chap" id="rsNav"></div>
+    <p class="chap-note" id="rsWhy"></p>
+    <div class="sh-chart"><svg id="rsC" aria-hidden="true"></svg></div>
+    <div class="q4" id="rsQ"></div>
+    <p class="rs-src" id="rsSrc"></p>
+  </div>
+</aside>
+<div class="hcard" id="hcard" role="tooltip" aria-hidden="true"></div>
 
 
 <script id="snap" type="application/json"></script>
@@ -786,14 +833,16 @@ let rhStage = null, rhDrawn = 99;
 function drawRecs() {
   const cw = $('#cmpwrap'); cw.classList.toggle('pend', rhStage != null && rhStage < 3); cw.classList.toggle('fresh', rhStage === 3 && rhDrawn < 3);
   const host = $('#recs'); const R = rem();
-  host.innerHTML = D.rhymes.map((r, k) => { const t = RTODAY[r.id] ? RTODAY[r.id]() : { v: '', k: '' }; return `<div class="rec${rhStage != null && k > rhStage ? ' pend' : rhStage != null && k === rhStage && rhStage > rhDrawn ? ' fresh' : ''}"><div class="lab"><b>${esc(r.title)}</b><span>${esc(r.summary)}</span></div><svg data-r="${r.id}" aria-hidden="true"></svg><div class="today"><span class="v">${esc(t.v)}</span><span class="k">${esc(t.k)}</span></div></div>`; }).join('') + `<div class="rec axis"><div></div><svg data-r="axis" aria-hidden="true"></svg><div class="today"></div></div>`;
+  host.innerHTML = D.rhymes.map((r, k) => { const t = RTODAY[r.id] ? RTODAY[r.id]() : { v: '', k: '' }; return `<div class="rec${rhStage != null && k > rhStage ? ' pend' : rhStage != null && k === rhStage && rhStage > rhDrawn ? ' fresh' : ''}"><div class="lab"><b>${esc(r.title)}</b><span>${esc(r.summary)}</span></div><svg data-r="${r.id}" role="group" aria-label="${esc(r.title)}"></svg><div class="today"><span class="v">${esc(t.v)}</span><span class="k">${esc(t.k)}</span></div></div>`; }).join('') + `<div class="rec axis"><div class="hint">Hover over a dot for its story.</div><svg data-r="axis" aria-hidden="true"></svg><div class="today"></div></div>`;
   host.querySelectorAll('svg').forEach((svg) => {
     const W = svg.clientWidth, H = svg.clientHeight, X = (i) => 8 + i / (N - 1) * (W - 16); let o = '';
     if (svg.dataset.r === 'axis') { for (let i = 0; i < N; i++) { const m = D.months[i]; if (m.endsWith('-01') && +m.slice(0, 4) % 10 === 0) o += `<text x="${X(i).toFixed(1)}" y="14" text-anchor="middle">${m.slice(0, 4)}</text>`; } svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = o; return; }
     const r = D.rhymes.find((x) => x.id === svg.dataset.r), cy = H / 2;
     D.recs.forEach((q) => { o += `<rect x="${X(q[0]).toFixed(1)}" y="0" width="${Math.max(2, X(q[1] + 1) - X(q[0])).toFixed(1)}" height="${H}" fill="var(--rec)" opacity=".07"/>`; });
     o += `<line x1="8" x2="${W - 8}" y1="${cy}" y2="${cy}" stroke="var(--rule)"/>`;
-    r.eps.forEach((e) => { const x = X(e.i).toFixed(1), rr = .62 * R; o += e.out === 'yes' ? `<circle cx="${x}" cy="${cy}" r="${rr}" fill="var(--down)"><title>${esc(ml(e.i) + ' · ' + e.label)}</title></circle>` : e.out === 'no' ? `<circle cx="${x}" cy="${cy}" r="${rr - 1.5}" fill="#fff" stroke="var(--ink)" stroke-width="2.5"><title>${esc(ml(e.i) + ' · ' + e.label)}</title></circle>` : `<circle cx="${x}" cy="${cy}" r="${rr - 1.5}" fill="#fff" stroke="var(--down)" stroke-width="2.5" stroke-dasharray="3 3"><title>${esc(ml(e.i) + ' · still open')}</title></circle><text x="${(+x - rr - 6).toFixed(1)}" y="${cy + 4}" text-anchor="end" style="fill:var(--down);font-weight:600">open</text>`; });
+    r.eps.forEach((e, j) => { const x = X(e.i).toFixed(1), rr = .62 * R;
+      const c = e.out === 'yes' ? `<circle cx="${x}" cy="${cy}" r="${rr}" fill="var(--down)"/>` : e.out === 'no' ? `<circle cx="${x}" cy="${cy}" r="${rr - 1.5}" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>` : `<circle cx="${x}" cy="${cy}" r="${rr - 1.5}" fill="#fff" stroke="var(--down)" stroke-width="2.5" stroke-dasharray="3 3"/><text x="${(+x - rr - 6).toFixed(1)}" y="${cy + 4}" text-anchor="end" style="fill:var(--down);font-weight:600">open</text>`;
+      o += `<g class="dot ${e.out}" data-r="${r.id}" data-j="${j}" tabindex="0" role="img" aria-label="${esc(ml(e.i) + ': ' + (OUTC[e.out] || OUTC.open)[1])}"><circle class="halo" cx="${x}" cy="${cy}" r="${(rr + 5).toFixed(1)}"/><circle cx="${x}" cy="${cy}" r="${(rr + 8).toFixed(1)}" fill="transparent"/>${c}</g>`; });
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = o;
   });
   rhDrawn = rhStage == null ? 99 : rhStage;
@@ -809,25 +858,28 @@ const CMP = [
   { k: 'Weekly jobless claims', f: (i) => s.claims[i], now: () => L.claims.v / 1000, fmt: (v) => Math.round(v) + 'k', hot: () => false },
   { k: 'Corporate credit spread', f: (i) => s.baa[i], now: () => L.baa.v, fmt: (v) => v.toFixed(2), hot: (v) => LEVEL.baa(v) >= 1 },
 ];
+let v2html = '';
 function v2() {
   { const bits = []; if (lastV('oilyoy') >= CUT.oil.watch) bits.push('an oil shock'); if (L.ffU.v > L.ffU.prev6) bits.push('a Fed raising rates'); if (lastV('corepce') > 2) bits.push('inflation above target'); $('#cmpsub').textContent = (bits.length ? cap1(andList(bits)) + ' today, beside four past episodes. ' : 'Today’s readings beside four past episodes. ') + 'Step through each one with → or click a column.'; }
   const cols = EPIS.map((e, k) => ({ head: ml(e.i), sub: e.evo ? e.evo.t : '', i: e.i, k }));
-  const cl = (c) => (c.k === sel2 ? 'sel' : '');
+  const cl = () => '';
   let h = `<div class="cmp-row cmp-head"><span class="k"></span>${cols.map((c) => `<span class="c ${cl(c)}" data-ep="${c.k}">${c.head}<small>${esc(c.sub)}</small></span>`).join('')}<span class="t">Today<small>${esc(through)}</small></span></div>`;
   h += CMP.map((r) => `<div class="cmp-row"><span class="k">${r.k}${r.sub ? `<small>${r.sub}</small>` : ''}</span>${cols.map((c) => { const v = r.f(c.i); return v == null ? `<span class="c na ${cl(c)}" data-ep="${c.k}">not tracked</span>` : `<span class="c ${r.hot(v) ? 'hot' : ''} ${cl(c)}" data-ep="${c.k}">${r.fmt(v)}</span>`; }).join('')}<span class="t ${r.hot(r.now()) ? 'hot' : ''}">${r.nowTxt ? r.nowTxt() : r.fmt(r.now())}</span></div>`).join('');
   h += `<div class="cmp-row cmp-band"><span class="k">What came next</span>${cols.map((c) => `<span class="c ${cl(c)}" data-ep="${c.k}"></span>`).join('')}<span class="t"></span></div>`;
   h += `<div class="cmp-row"><span class="k">S&amp;P 500<small>next 12 months</small></span>${cols.map((c) => { const v = next12(c.i); return `<span class="c ${v < 0 ? 'hot' : ''} ${cl(c)}" data-ep="${c.k}">${v == null ? '–' : sg(v, 0)}</span>`; }).join('')}<span class="t na">still open</span></div>`;
   h += `<div class="cmp-row"><span class="k">Recession<small>within 2 years</small></span>${cols.map((c) => `<span class="c small ${cl(c)}" data-ep="${c.k}">${recNote(c.i)}</span>`).join('')}<span class="t na">still open</span></div>`;
-  $('#cmp').innerHTML = h;
-  const e = EPIS[sel2], n12 = next12(e.i), rn = recNote(e.i);
-  $('#cap2').innerHTML = `<span style="color:var(--muted)">${yr(e.i)} · ${esc(e.evo ? e.evo.t : '')}.</span> ${esc(e.evo ? e.evo.d : '')} Over the next 12 months the S&amp;P 500 moved <b style="color:${n12 >= 0 ? 'var(--up)' : 'var(--down)'}">${sg(n12, 0)}</b>. ${rn === 'None began' ? 'No recession began within two years.' : rn === 'Already in one' ? 'The economy was already in a recession.' : 'A recession began in ' + rn.slice(6) + '.'}`;
+  const caps = EPIS.map((e) => { const n12 = next12(e.i), rn = recNote(e.i); return `<p><span style="color:var(--muted)">${yr(e.i)} · ${esc(e.evo ? e.evo.t : '')}.</span> ${esc(e.evo ? e.evo.d : '')} Over the next 12 months the S&amp;P 500 moved <b style="color:${n12 >= 0 ? 'var(--up)' : 'var(--down)'}">${sg(n12, 0)}</b>. ${rn === 'None began' ? 'No recession began within two years.' : rn === 'Already in one' ? 'The economy was already in a recession.' : 'A recession began in ' + rn.slice(6) + '.'}</p>`; }).join('');
+  // Every caption sits in the same grid cell, so the area keeps the tallest one's height and the table never shifts.
+  if (h + caps !== v2html) { $('#cmp').innerHTML = h; $('#cap2').innerHTML = caps; v2html = h + caps; }
+  $$('#cmp [data-ep]').forEach((n) => n.classList.toggle('sel', +n.dataset.ep === sel2));
+  $$('#cap2 > p').forEach((n, k) => { n.classList.toggle('on', k === sel2); n.setAttribute('aria-hidden', k === sel2 ? 'false' : 'true'); });
 }
 $('#cmp').addEventListener('click', (e) => { const t = e.target.closest('[data-ep]'); if (!t) return; if (pres) { if (gate()) presSet(3 + +t.dataset.ep); } else { sel2 = +t.dataset.ep; v2(); } });
 $('#n2').onclick = () => { if (pres) { if (gate()) presStep(1); } else { sel2 = Math.min(EPIS.length - 1, sel2 + 1); v2(); } };
 $('#p2').onclick = () => { if (pres) { if (gate()) presStep(-1); } else { sel2 = Math.max(0, sel2 - 1); v2(); } };
 
 /* ══ Door 3: if this, then that ══ */
-let sig = 1, stepN = 1;
+let sig = 1, v3sig = -1;
 const SIGLIVE = {
   inflation: () => { const c = lastV('cpi'), p = lastV('corepce'); return { tone: c > CUT.cpiLine ? 'stress' : LEVEL.infl(p) >= 1 ? 'watch' : 'good', txt: `CPI is ${c.toFixed(1)}% and core PCE ${p.toFixed(1)}%: ${p > 2 ? 'above' : 'at or below'} the Fed’s 2% target, ${c > CUT.cpiLine ? 'above' : 'below'} the ${CUT.cpiLine}% line.` }; },
   curve: () => { const v = L.curve.v; return { tone: TN[rowBy('curve').lv()], txt: `The curve is ${sg(v, 2, '')}: ${v < CUT.curve.flash ? 'inverted' : 'not inverted'}, and ${curveDir()} over three months.` }; },
@@ -844,14 +896,17 @@ function v3() {
   const x = D.signals[sig];
   let viz = '';
   if (x.viz === 'bars') { const vals = x.items.map((it) => it.v), mn = Math.min(0, ...vals), mx = Math.max(0, ...vals), span = (mx - mn) || 1, z = (-mn) / span * 100;
-    viz = `<div class="viz"><span class="t">${esc(x.vizTitle)}</span>${x.items.map((it) => { const w = Math.abs(it.v) / span * 78, l = it.v >= 0 ? z * .78 + 11 : z * .78 + 11 - w; return `<div class="bar"><span>${esc(it.label)}</span><span class="track"><span class="zero" style="left:${z * .78 + 11}%"></span><i style="left:${l}%;width:${w}%;background:${it.v >= 0 ? 'var(--up)' : 'var(--down)'}"></i><b style="left:calc(${it.v >= 0 ? l + w : l}% ${it.v >= 0 ? '+ .4rem' : '- 3.6rem'})">${it.v >= 0 && x.unit === '%' ? '+' : ''}${it.v}${x.unit === '%' ? '%' : x.unit ? ' ' + esc(x.unit) : ''}</b></span></div>`; }).join('')}</div>`; }
+    const gl = mn < 0 ? 4 : 0, gr = mx > 0 ? 4 : 0, at = (f) => `calc(${gl}rem + (100% - ${gl + gr}rem) * ${f.toFixed(4)})`;
+    viz = `<div class="viz"><span class="t">${esc(x.vizTitle)}</span><div class="bars">${x.items.map((it) => { const z0 = -mn / span, w = Math.abs(it.v) / span, a = it.v >= 0 ? z0 : z0 - w; return `<div class="bar"><span>${esc(it.label)}</span><span class="track"><span class="zero" style="left:${at(z0)}"></span><i style="left:${at(a)};width:calc((100% - ${gl + gr}rem) * ${w.toFixed(4)});background:${it.v >= 0 ? 'var(--up)' : 'var(--down)'}"></i><b style="${it.v >= 0 ? `left:calc(${at(a + w)} + .4rem)` : `right:calc(100% - ${at(a)} + .4rem)`}">${it.v >= 0 ? (x.unit === '%' ? '+' : '') + it.v : '−' + Math.abs(it.v)}${x.unit === '%' ? '%' : x.unit ? ' ' + esc(x.unit) : ''}</b></span></div>`; }).join('')}</div></div>`; }
   else viz = `<div class="viz"><span class="t">${esc(x.vizTitle)}</span><div class="dotsrow">${x.items.map((it) => `<span><i class="${it.v}"></i>${esc(it.label)}<small>${it.v === 'yes' ? 'recession' : 'no recession'}</small></span>`).join('')}</div></div>`;
-  const off = (n) => (stepN < n ? 'off' : '');
+  const off = () => '';
   $('#steps').innerHTML = `<div class="step s1"><div class="lhs"><span class="n">1 · If</span><p class="big">${esc(x.ifText)}</p><div class="cnt" id="ifcnt"></div></div><div class="ifchart"><svg id="ifc" aria-hidden="true"></svg></div></div>
     <div class="step ${off(2)}"><span class="n">2 · What followed historically</span><p>${esc(x.then)}</p>${viz}</div>
     <div class="step ${off(3)}"><span class="n">3 · Trade-offs investors weighed</span><ul>${x.weigh.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>
     <div class="step now ${off(4)}"><span class="n">4 · Where it stands today · ${esc(through)}</span><p>${esc(LV.txt)}</p>${(() => { const c = ctxOf(SIGCTX[x.id]); return c.length ? `<p class="ctx">${esc(c.join(' '))}</p>` : ''; })()}<span class="st ${LV.tone}" style="align-self:flex-start"><i></i>${TONE[LV.tone]}</span>${x.today ? `<span class="note" style="color:var(--side-muted);margin-top:auto"><b style="color:var(--side-muted)">${esc(NOTE)}:</b> ${esc(x.today)}</span>` : ''}</div>`;
-  $('#k3').textContent = `Signal ${sig + 1} of ${D.signals.length} · step ${Math.min(stepN, 4)} of 4`;
+  $('#k3').textContent = `Signal ${sig + 1} of ${D.signals.length}`;
+  if (sig !== v3sig) { const st = $('#steps'); st.classList.remove('fresh'); void st.offsetWidth; if (v3sig !== -1) st.classList.add('fresh'); v3sig = sig; }
+  $('#p3').disabled = sig === 0; $('#n3').disabled = sig === D.signals.length - 1;
   drawIf();
 }
 const EPSY = s.eps.map((v, i) => (v && s.eps[i - 12] ? (v / s.eps[i - 12] - 1) * 100 : null));
@@ -862,14 +917,19 @@ const IFS = {
   cuts: { arr: s.ff, thr: null, when: (i) => s.ff[i] != null && s.ff[i - 6] != null && s.ff[i] <= s.ff[i - 6] - 0.5, lab: 'Fed funds rate, %', what: 'the Fed had cut at least half a point in six months' },
   oil: { arr: s.oilyoy, thr: CUT.oil.flash, when: (i) => s.oilyoy[i] > CUT.oil.flash, lab: 'Oil, change from a year earlier, %', what: `oil was up ${CUT.oil.flash}% or more` },
   credit: { arr: s.baa, thr: CUT.baa.flash, when: (i) => s.baa[i] > CUT.baa.flash, lab: 'Baa bond spread over Treasuries, points', what: `spreads were above ${CUT.baa.flash} points` },
-  earnings: { arr: EPSY, thr: 0, when: (i) => EPSY[i] > 0, lab: 'S&P 500 earnings, change from a year earlier, %', what: 'earnings were growing' },
+  earnings: { arr: EPSY, thr: 0, when: (i) => EPSY[i] > 0, lab: 'S&P 500 earnings, change from a year earlier, %', what: 'earnings were growing', clip: [-60, 100] },
 };
 function drawIf() {
   const svg = $('#ifc'); if (!svg) return; const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return; const R = rem();
-  const f = IFS[D.signals[sig].id], A = f.arr, l = 2.4 * R, r = 4.4 * R, PW = W - l - r, top = 2.9 * R, bot = H - 1.5 * R, X = (i) => l + i / (N - 1) * PW;
+  const f = IFS[D.signals[sig].id], A = f.arr, l = 2.4 * R, r = 4.4 * R, PW = W - l - r; let top = 2.9 * R; const bot = H - 1.5 * R, X = (i) => l + i / (N - 1) * PW;
   let lo = Infinity, hi = -Infinity; A.forEach((v) => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); if (f.thr != null) { lo = Math.min(lo, f.thr); hi = Math.max(hi, f.thr); }
+  let cut = '';
+  if (f.clip) { const ex = []; let mnI = -1, mxI = -1; A.forEach((v, k) => { if (v == null) return; if (mnI < 0 || v < A[mnI]) mnI = k; if (mxI < 0 || v > A[mxI]) mxI = k; });
+    if (lo < f.clip[0]) { ex.push(`fell as much as ${Math.abs(A[mnI]).toFixed(0)}% (${ml(mnI)})`); lo = f.clip[0]; }
+    if (hi > f.clip[1]) { ex.push(`rose as much as ${A[mxI].toFixed(0)}% (${ml(mxI)})`); hi = f.clip[1]; }
+    if (ex.length) { cut = `Axis cut at ${sg(lo, 0)} and ${sg(hi, 0)}: earnings ${andList(ex)}.`; top += 1.1 * R; } }
   if (bot - top < 2 * R) return;
-  const Y = (v) => bot - (v - lo) / ((hi - lo) || 1) * (bot - top); let o = '', runs = 0, inRun = false, gap = 99;
+  const Y = (v) => bot - (Math.min(hi, Math.max(lo, v)) - lo) / ((hi - lo) || 1) * (bot - top); let o = '', runs = 0, inRun = false, gap = 99;
   D.recs.forEach((q) => { o += `<rect x="${X(q[0]).toFixed(1)}" y="${top}" width="${Math.max(2, X(q[1] + 1) - X(q[0])).toFixed(1)}" height="${bot - top}" fill="var(--rec)" opacity=".07"/>`; });
   let i = 0; while (i < N) { if (!f.when(i)) { i++; gap++; continue; } let j = i; while (j + 1 < N && f.when(j + 1)) j++; if (gap >= 6) runs++; gap = 0; o += `<rect x="${X(i).toFixed(1)}" y="${top}" width="${Math.max(2, X(j + 1) - X(i)).toFixed(1)}" height="${bot - top}" fill="var(--down)" opacity=".2"/>`; i = j + 1; }
   if (f.thr != null) o += `<line x1="${l}" x2="${l + PW}" y1="${Y(f.thr).toFixed(1)}" y2="${Y(f.thr).toFixed(1)}" stroke="#8a93ab" stroke-dasharray="4 4"/>`;
@@ -878,18 +938,134 @@ function drawIf() {
   o += `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>`;
   const li = A.reduce((m, v, k) => (v != null ? k : m), 0); o += `<circle cx="${X(li).toFixed(1)}" cy="${Y(A[li]).toFixed(1)}" r="5" fill="var(--up)" stroke="#fff" stroke-width="2"/><text x="${(X(li) + 9).toFixed(1)}" y="${(Y(A[li]) + 4).toFixed(1)}" style="fill:var(--up);font-weight:700">Today</text>`;
   for (let k = 0; k < N; k++) { const m = D.months[k]; if (m.endsWith('-01') && +m.slice(0, 4) % 10 === 0) o += `<text x="${X(k).toFixed(1)}" y="${H - .2 * R}" text-anchor="middle">${m.slice(0, 4)}</text>`; }
-  o += `<text x="${l}" y="${.7 * R}" style="fill:var(--ink);font-weight:600">${esc(f.lab)}</text><text x="${l}" y="${1.8 * R}">Orange: months when ${esc(f.what)}. Grey: recessions.</text>`;
+  o += `<text x="${l}" y="${.7 * R}" style="fill:var(--ink);font-weight:600">${esc(f.lab)}</text><text x="${l}" y="${1.8 * R}">Orange: months when ${esc(f.what)}. Grey: recessions.</text>${cut ? `<text x="${l}" y="${2.9 * R}">${esc(cut)}</text>` : ''}`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = o;
   const f0 = A.findIndex((v) => v != null); let inN = 0, allN = 0; for (let k = f0; k < N; k++) { if (A[k] == null) continue; allN++; if (f.when(k)) inN++; }
   $('#ifcnt').innerHTML = `<b>${Math.round(inN / (allN || 1) * 100)}%</b><span>of the months since ${yr(f0)} met this “if”, shaded orange. The next panels show what followed.</span>`;
 }
-$('#iflist').addEventListener('click', (e) => { const b = e.target.closest('[data-sig]'); if (b) { sig = +b.dataset.sig; stepN = 1; v3(); } });
-function step3(dir) { if (dir > 0) { if (stepN < 4) stepN++; else if (sig < D.signals.length - 1) { sig++; stepN = 1; } } else { if (stepN > 1) stepN--; else if (sig > 0) { sig--; stepN = 4; } } v3(); }
-$('#n3').onclick = () => step3(1); $('#p3').onclick = () => step3(-1); $('#a3').onclick = () => { stepN = 4; v3(); };
+$('#iflist').addEventListener('click', (e) => { const b = e.target.closest('[data-sig]'); if (b) { sig = +b.dataset.sig; v3(); } });
+function step3(dir) { const k = Math.max(0, Math.min(D.signals.length - 1, sig + dir)); if (k !== sig) { sig = k; v3(); } }
+$('#n3').onclick = () => step3(1); $('#p3').onclick = () => step3(-1);
 
+/* ══ Hover cards (Rhymes dots, Earnings chart) ══ */
+function tipShow(html, xr, y, xl = xr) {
+  const t = $('#hcard'); t.innerHTML = html; t.classList.add('on'); t.setAttribute('aria-hidden', 'false');
+  const w = t.offsetWidth, h = t.offsetHeight, g = 14; let left = xr + g; if (left + w > innerWidth - 8) left = xl - g - w; if (left < 8) left = 8;
+  t.style.left = left + 'px'; t.style.top = Math.max(8, Math.min(innerHeight - h - 8, y - h / 2)) + 'px';
+}
+function tipHide() { const t = $('#hcard'); t.classList.remove('on'); t.setAttribute('aria-hidden', 'true'); }
+const OUTC = { yes: ['', 'Recession followed'], no: ['no', 'No recession followed'], open: ['open', 'Too soon to tell'] };
+// the run of months the signal stayed on after a dot, and its most extreme reading
+const RUNX = {
+  curve: { a: s.curve, on: (v) => v < CUT.curve.flash, low: true, lab: 'Deepest inversion', fmt: (v) => sg(v, 2, ' points') },
+  sahm: { a: s.sahm, on: (v) => v >= CUT.sahm.flash, lab: 'Highest reading', fmt: (v) => sg(v, 2, '') },
+  oil: { a: s.oilyoy, on: (v) => v >= CUT.oil.flash, lab: 'Peak, vs a year earlier', fmt: (v) => sg(v, 0) },
+};
+function runExt(id, i) {
+  const f = RUNX[id]; if (!f) return null; const a = f.a, ok = (k) => k >= 0 && k < N && a[k] != null && f.on(a[k]);
+  let k0 = [0, 1, -1, 2, -2].map((d) => i + d).find(ok); if (k0 == null) return null;
+  let j = k0; while (j - k0 < 48) { let nx = -1; for (let d = 1; d <= 6; d++) if (ok(j + d)) { nx = j + d; break; } if (nx < 0) break; j = nx; } // short dips of up to six months don't end a run
+  let x = k0; for (let k = k0; k <= j; k++) if (a[k] != null && (f.low ? a[k] < a[x] : a[k] > a[x])) x = k;
+  return { lab: f.lab + (j >= lastIdx(id === 'oil' ? 'oilyoy' : id) ? ' so far' : ''), v: f.fmt(a[x]), i: x };
+}
+const mlx = (i) => { const [y, m] = D.months[0].split('-').map(Number), t = y * 12 + m - 1 + i; return MON[t % 12] + ' ' + Math.floor(t / 12); };
+const recYears = (q) => { const a = mlx(q[0] - 1).slice(-4), b = yr(q[1]); return a === b ? a : a + '–' + b.slice(2); };
+function recLine(i) {
+  const q = D.recs.find((r) => i >= r[0] && i <= r[1]);
+  if (q) return `It came ${i - q[0] === 0 ? 'in the first month' : (i - q[0]) + (i - q[0] === 1 ? ' month' : ' months') + ' into'} <b>the ${recYears(q)} recession</b>, which began in ${ml(q[0])}.`;
+  const nx = D.recs.find((r) => r[0] > i);
+  if (nx && nx[0] - i <= 24) return `<b>The ${recYears(nx)} recession</b> began ${nx[0] - i} months later, in ${ml(nx[0])}.`;
+  if (i + 24 > N - 1) return 'Too soon to tell: two years have not yet passed.';
+  return `No recession began within two years${nx ? ` (the next began in ${ml(nx[0])})` : ''}.`;
+}
+function dotCard(id, j) {
+  const r = D.rhymes.find((x) => x.id === id), e = r.eps[j], oc = OUTC[e.out] || OUTC.open, x = runExt(id, e.i), n12 = next12(e.i);
+  return `<h4>${ml(e.i)} · ${esc(cap1(r.title.replace(/^When /, '')))}</h4><span class="chip ${oc[0]}">${oc[1]}</span>${e.why ? `<p>${esc(e.why)}</p>` : ''}<dl>${x ? `<dt>${x.lab}</dt><dd>${x.v}<span class="m">${ml(x.i)}</span></dd>` : ''}<dt>S&amp;P 500, next 12 months</dt><dd>${n12 == null ? 'not yet known' : sg(n12, 0)}</dd></dl><div class="tfoot">${recLine(e.i)}</div>`;
+}
+const dotOf = (ev) => { const g = ev.target.closest && ev.target.closest('.dot'); return g && $('#recs').contains(g) ? g : null; };
+const dotTip = (g) => { const b = g.getBoundingClientRect(); tipShow(dotCard(g.dataset.r, +g.dataset.j), b.right - 4, b.top + b.height / 2, b.left + 4); };
+$('#recs').addEventListener('pointerover', (ev) => { const g = dotOf(ev); if (g) dotTip(g); });
+$('#recs').addEventListener('pointerout', (ev) => { const g = dotOf(ev); if (g && !g.contains(ev.relatedTarget)) tipHide(); });
+$('#recs').addEventListener('focusin', (ev) => { const g = dotOf(ev); if (g) dotTip(g); });
+$('#recs').addEventListener('focusout', tipHide);
+
+/* Earnings chart: hover any month; recession bands lift on hover and open their story */
+const xf = (v) => (v >= 10 ? Math.round(v) : v.toFixed(1)) + '×';
+function setBand(k) { eBand = k; $$('#earn .rband').forEach((n) => n.classList.toggle('on', +n.dataset.rec === k)); $$('#erb button').forEach((n) => n.classList.toggle('lit', +n.dataset.rec === k)); $('#earn').style.cursor = k >= 0 ? 'pointer' : ''; }
+function earnHover(ev) {
+  const svg = $('#earn'), g = $('#ehov'); if (!EG || !g) return; const b = svg.getBoundingClientRect(), x = ev.clientX - b.left;
+  if (x < EG.l - 6 || x > EG.l + EG.PW + 6) { earnLeave(); return; }
+  const i = Math.max(EG.first, Math.min(EG.last, Math.round((x - EG.l) / EG.PW * (N - 1)))), X = EG.X(i).toFixed(1);
+  const pad = Math.max(1, Math.ceil(6 / (EG.PW / (N - 1)))), k = D.recs.findIndex((q) => i >= q[0] - pad && i <= q[1] + pad);
+  if (k !== eBand) setBand(k);
+  g.style.display = ''; $('#ehl').setAttribute('x1', X); $('#ehl').setAttribute('x2', X);
+  const put = (id, v, y) => { const c = $('#' + id); if (v == null || !y) { c.style.display = 'none'; return; } c.style.display = ''; c.setAttribute('cx', X); c.setAttribute('cy', y(v).toFixed(1)); };
+  put('ehp', EG.P[i], EG.Y); put('ehe', EG.showE ? EG.E[i] : null, EG.Y); put('ehr', EG.showPE ? s.pe[i] : null, EG.Yp);
+  const q = k >= 0 ? D.recs[k] : null;
+  tipShow(`<h4>${ml(i)}</h4><dl><dt>S&amp;P 500 (monthly average)</dt><dd>${Math.round(s.spx[i]).toLocaleString('en-US')}</dd><dt>Price, vs Jan 1970</dt><dd>${xf(EG.P[i])}</dd>${EG.showE && EG.E[i] ? `<dt>Earnings, vs Jan 1970</dt><dd>${xf(EG.E[i])}</dd>` : ''}${EG.showPE && s.pe[i] ? `<dt>Price-to-earnings ratio</dt><dd>${s.pe[i].toFixed(0)}</dd>` : ''}</dl>${q ? `<div class="tfoot"><b>The ${recYears(q)} recession.</b> Click for its story.</div>` : ''}`, ev.clientX + 6, ev.clientY, ev.clientX - 6);
+}
+function earnLeave() { const g = $('#ehov'); if (g) g.style.display = 'none'; tipHide(); if (eBand >= 0) setBand(-1); }
+$('#earn').addEventListener('pointermove', earnHover);
+$('#earn').addEventListener('pointerleave', earnLeave);
+$('#earn').addEventListener('click', () => { if (eBand >= 0) openRec(eBand); });
+$('#erb').innerHTML = '<span>Grey bands are recessions. Select one for its story:</span>' + D.recs.map((q, k) => `<button data-rec="${k}">${recYears(q)}</button>`).join('');
+$('#erb').addEventListener('click', (e) => { const b = e.target.closest('[data-rec]'); if (b) openRec(+b.dataset.rec); });
+$('#erb').addEventListener('pointerover', (e) => { const b = e.target.closest('[data-rec]'); if (b) setBand(+b.dataset.rec); });
+$('#erb').addEventListener('pointerleave', () => setBand(-1));
+
+/* Recession drawer: what happened to prices, earnings and jobs around each one (all computed from the data) */
+let shRec = null;
+const argBest = (a, i0, i1, best) => { let x = -1; for (let k = Math.max(0, i0); k <= Math.min(N - 1, i1); k++) if (a[k] != null && (x < 0 || best(a[k], a[x]))) x = k; return x; };
+const firstFrom = (a, from, ok) => { for (let k = from; k < N; k++) if (a[k] != null && ok(a[k])) return k; return -1; };
+const durTxt = (m) => (m < 24 ? m + (m === 1 ? ' month' : ' months') : (Math.round(m / 6) / 2) + ' years');
+function recFacts(k) {
+  const q = D.recs[k], q0 = q[0], q1 = q[1], len = q1 - q0 + 1, nx = D.recs[k + 1], stop = (m) => Math.min(q1 + m, nx ? nx[0] - 1 : N - 1);
+  // stocks: the lowest month from just before the recession to a year after it, and the high before that low
+  const tr = argBest(s.spx, q0 - 6, q1 + 12, (a, b) => a < b), pk = argBest(s.spx, tr - 30, tr, (a, b) => a > b), dd = (s.spx[tr] / s.spx[pk] - 1) * 100, back = firstFrom(s.spx, tr, (v) => v >= s.spx[pk]);
+  // earnings and unemployment: measured up to the next recession at the latest
+  const ek = argBest(s.eps, q0 - 12, q0 + 3, (a, b) => a > b), et = argBest(s.eps, ek, stop(18), (a, b) => a < b), ed = (s.eps[et] / s.eps[ek] - 1) * 100, eb = firstFrom(s.eps, et, (v) => v >= s.eps[ek]);
+  const u0 = Math.max(0, q0 - 1), um = argBest(s.unrate, q0, stop(30), (a, b) => a > b);
+  return { q, len, pk, tr, dd, back, ek, et, ed, eb, u0, um };
+}
+function openRec(k) {
+  k = Math.max(0, Math.min(D.recs.length - 1, k)); shRec = k; tipHide(); const F = recFacts(k), q = F.q;
+  $('#rsEb').textContent = `Recession · peak ${mlx(q[0] - 1)}, trough ${ml(q[1])} · ${F.len} months`;
+  $('#rsT').textContent = `The ${recYears(q)} recession`;
+  $('#rsV').innerHTML = `${F.dd > -2 ? '~0%' : sg(F.dd, 0)}<small>S&amp;P 500, high to low</small>`;
+  $('#rsNav').innerHTML = D.recs.map((r, j) => `<button data-rs="${j}" aria-pressed="${j === k}">${recYears(r)}</button>`).join('');
+  $('#rsWhy').textContent = (D.recNotes || {})[D.months[q[0]]] || '';
+  const pe0 = s.pe[F.u0], pe1 = s.pe[q[1]];
+  $('#rsQ').innerHTML = `<div><h3>S&amp;P 500</h3><p>${F.dd > -2 ? 'Held roughly steady through it.' : `Fell ${Math.abs(F.dd).toFixed(0)}% from its ${ml(F.pk)} high to its ${ml(F.tr)} low.`} ${F.dd > -2 ? '' : F.back >= 0 ? `It was back at that high by ${ml(F.back)}, ${durTxt(F.back - F.tr)} after the low.` : 'It has not yet returned to that high.'}</p></div>`
+    + `<div><h3>Earnings</h3><p>${F.ed > -2 ? `Held roughly steady: they slipped no more than 2% from their ${ml(F.ek)} level.` : `Fell ${Math.abs(F.ed).toFixed(0)}% from ${ml(F.ek)} to ${ml(F.et)}. ${F.eb >= 0 ? `They were back above that level by ${ml(F.eb)}, ${durTxt(F.eb - F.et)} after the low.` : 'They have not yet returned to that level.'}`}</p></div>`
+    + `<div><h3>Price-to-earnings ratio</h3><p>${pe0 != null && pe1 != null ? `${pe0.toFixed(0)} the month before it began, ${pe1.toFixed(0)} in its last month${pe1 > pe0 + 3 ? ', higher because earnings fell faster than prices' : pe1 < pe0 - 3 ? ', lower because prices fell further than earnings' : ''}.` : 'Not available for these months.'}</p></div>`
+    + `<div><h3>Unemployment</h3><p>${s.unrate[F.u0] != null && F.um >= 0 ? `Rose from ${s.unrate[F.u0].toFixed(1)}% to a peak of ${s.unrate[F.um].toFixed(1)}% in ${ml(F.um)}.` : 'Not available for these months.'}</p></div>`;
+  $('#rsSrc').textContent = 'S&P 500 and earnings: Robert Shiller’s monthly data (monthly averages, price only, before dividends; earnings over the past 12 months). Unemployment: BLS. Recession dates: NBER.';
+  $('#scrim').hidden = false; requestAnimationFrame(() => { $('#scrim').classList.add('on'); $('#rsheet').classList.add('on'); $('#rsheet').setAttribute('aria-hidden', 'false'); drawRecC(); });
+}
+function closeRec() { $('#scrim').classList.remove('on'); $('#rsheet').classList.remove('on'); $('#rsheet').setAttribute('aria-hidden', 'true'); setTimeout(() => { if (!shInd && shRec == null) $('#scrim').hidden = true; }, 450); shRec = null; }
+function drawRecC() {
+  if (shRec == null) return; const svg = $('#rsC'), W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return; const R = rem();
+  const q = D.recs[shRec], base = Math.max(0, q[0] - 1), a = Math.max(0, q[0] - 24), b = Math.min(lastIdx('spx'), q[1] + 36);
+  const Pv = (i) => (s.spx[i] ? s.spx[i] / s.spx[base] * 100 : null), Ev = (i) => (s.eps[i] ? s.eps[i] / s.eps[base] * 100 : null);
+  let lo = 100, hi = 100; for (let i = a; i <= b; i++) [Pv(i), Ev(i)].forEach((v) => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+  const l = 2.6 * R, r = 6.4 * R, top = 1.9 * R, bot = H - 1.5 * R, X = (i) => l + (i - a) / ((b - a) || 1) * (W - l - r), Y = (v) => bot - (v - lo) / ((hi - lo) || 1) * (bot - top);
+  let o = `<rect x="${X(q[0]).toFixed(1)}" y="${top}" width="${Math.max(3, X(q[1] + 1) - X(q[0])).toFixed(1)}" height="${bot - top}" fill="var(--rec)" opacity=".1"/>`;
+  o += `<line x1="${l}" x2="${W - r}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}" stroke="#8a93ab" stroke-dasharray="4 4"/><text x="${l - 6}" y="${(Y(100) + 4).toFixed(1)}" text-anchor="end">100</text>`;
+  [lo, hi].forEach((v) => { if (Math.abs(Y(v) - Y(100)) > R) o += `<text x="${l - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${v.toFixed(0)}</text>`; });
+  const path = (f) => { let d = ''; for (let i = a; i <= b; i++) { const v = f(i); if (v != null) d += (d ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); } return d; };
+  o += `<path d="${path(Ev)}" fill="none" stroke="var(--up)" stroke-width="2.2"/><path d="${path(Pv)}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  const ip = (() => { for (let i = b; i >= a; i--) if (Pv(i) != null) return i; return a; })(), ie = (() => { for (let i = b; i >= a; i--) if (Ev(i) != null) return i; return a; })();
+  let yp = Y(Pv(ip)) + 4, ye = Y(Ev(ie)) + 4; if (Math.abs(yp - ye) < 1.1 * R) { if (yp < ye) { yp -= .55 * R; ye += .55 * R; } else { yp += .55 * R; ye -= .55 * R; } }
+  o += `<text x="${(X(ip) + 8).toFixed(1)}" y="${yp.toFixed(1)}" style="fill:var(--ink);font-weight:700">Price ${Pv(ip).toFixed(0)}</text><text x="${(X(ie) + 8).toFixed(1)}" y="${ye.toFixed(1)}" style="fill:var(--up);font-weight:700">Earnings ${Ev(ie).toFixed(0)}</text>`;
+  for (let i = a; i <= b; i++) if (D.months[i].endsWith('-01')) { const y = +D.months[i].slice(0, 4); if ((b - a) < 90 || y % 2 === 0) o += `<text x="${X(i).toFixed(1)}" y="${H - .2 * R}" text-anchor="middle">${y}</text>`; }
+  o += `<text x="${l}" y="${.7 * R}" style="fill:var(--ink);font-weight:600">S&amp;P 500 price and earnings, 100 = ${mlx(q[0] - 1)}, the month before it began. Grey: the recession.</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = o;
+}
+$('#rsX').onclick = closeRec;
+$('#rsNav').addEventListener('click', (e) => { const b = e.target.closest('[data-rs]'); if (b) openRec(+b.dataset.rs); });
 /* ══ Door 4: earnings ══ */
 const PE_CAP = 45, PE_CUT = (() => { const runs = []; let i = 0; while (i < N) { if (!(s.pe[i] > PE_CAP)) { i++; continue; } let j = i, pk = i; while (j + 1 < N && s.pe[j + 1] > PE_CAP) { j++; if (s.pe[j] > s.pe[pk]) pk = j; } const last = runs[runs.length - 1]; if (last && i - last.end <= 18) { last.end = j; if (s.pe[pk] > s.pe[last.pk]) last.pk = pk; } else runs.push({ end: j, pk }); i = j + 1; } const yrs = [...new Set(runs.map((q) => yr(q.pk)))]; return yrs.length < 2 ? yrs.join('') : yrs.slice(0, -1).join(', ') + ' and ' + yrs[yrs.length - 1]; })();
-let eStage = null, eDrawn = 99;
+let eStage = null, eDrawn = 99, eBand = -1, EG = null;
 function drawEarn() {
   const svg = $('#earn'), W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return; const R = rem();
   const l = 3.4 * R, r = 7 * R, PW = W - l - r, top = .8 * R, peH = H * .26, bot = H - peH - 3 * R, X = (i) => l + i / (N - 1) * PW;
@@ -898,7 +1074,7 @@ function drawEarn() {
   let lo = Infinity, hi = -Infinity; P.concat(E).forEach((v) => { if (v) { lo = Math.min(lo, Math.log(v)); hi = Math.max(hi, Math.log(v)); } });
   const Y = (v) => bot - (Math.log(v) - lo) / (hi - lo) * (bot - top);
   let o = ''; [1, 2, 5, 10, 20, 50, 100].forEach((t) => { if (Math.log(t) < lo || Math.log(t) > hi) return; const yy = Y(t).toFixed(1); o += `<line x1="${l}" x2="${l + PW}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${l - 8}" y="${+yy + 4}" text-anchor="end">${t}×</text>`; });
-  D.recs.forEach((q) => { o += `<rect x="${X(q[0]).toFixed(1)}" y="${top}" width="${Math.max(2, X(q[1] + 1) - X(q[0])).toFixed(1)}" height="${(H - 2 * R - top).toFixed(1)}" fill="var(--rec)" opacity=".06"/>`; });
+  D.recs.forEach((q, k) => { o += `<rect class="rband${k === eBand ? ' on' : ''}" data-rec="${k}" x="${X(q[0]).toFixed(1)}" y="${top}" width="${Math.max(2, X(q[1] + 1) - X(q[0])).toFixed(1)}" height="${(H - 2 * R - top).toFixed(1)}" fill="var(--rec)"/>`; });
   const path = (A) => { let d = ''; A.forEach((v, i) => { if (v) d += (d ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }); return d; };
   const showE = eStage == null || eStage >= 1, showPE = eStage == null || eStage >= 2, fr = (n) => (eStage != null && n === eStage && eStage > eDrawn ? ' class="fresh"' : '');
   const pl = lastIdx('spx'), el = lastIdx('eps');
@@ -913,7 +1089,9 @@ function drawEarn() {
   const pi = lastIdx('pe'); o += `<text x="${X(pi) + 8}" y="${Yp(s.pe[pi]) + 4}" style="fill:var(--down);font-weight:700">${s.pe[pi].toFixed(0)}</text>`;
   if (showPE) o += '</g>'; else o = o.slice(0, o.lastIndexOf('<text x="' + l + '" y="' + (pTop - .6 * R)));
   for (let i = 0; i < N; i++) { const m = D.months[i]; if (m.endsWith('-01') && +m.slice(0, 4) % 10 === 0) o += `<text x="${X(i).toFixed(1)}" y="${H - .4 * R}" text-anchor="middle">${m.slice(0, 4)}</text>`; }
+  o += `<g class="hov" id="ehov" style="display:none"><line id="ehl" y1="${top}" y2="${H - 2 * R}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="3 3"/><circle id="ehp" r="5" fill="var(--ink)" stroke="#fff" stroke-width="2"/><circle id="ehe" r="5" fill="var(--up)" stroke="#fff" stroke-width="2"/><circle id="ehr" r="4.5" fill="var(--down)" stroke="#fff" stroke-width="2"/></g>`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = o;
+  EG = { l, PW, X, Y, Yp, P, E, showE, showPE, first: Math.max(i0, e0), last: pl };
   $('#es').innerHTML = `<div class="stat"><div class="v">${Math.round(P[pl])}×</div><div class="k">S&amp;P 500 price since January 1970</div></div><div class="stat"><div class="v" style="color:var(--up)">${Math.round(E[el])}×</div><div class="k">Its companies’ earnings over the same years</div></div><div class="stat"><div class="v" style="color:var(--down)">${s.pe[s.pe.findIndex((v) => v)].toFixed(0)} → ${s.pe[pi].toFixed(0)}</div><div class="k">Price-to-earnings ratio, 1970 to today</div></div>`;
   $$('#es .stat').forEach((n, k) => { n.classList.toggle('pend', eStage != null && k > eStage); n.classList.toggle('fresh', eStage != null && k === eStage && eStage > eDrawn); });
   eDrawn = eStage == null ? 99 : eStage;
@@ -954,7 +1132,7 @@ function drawSheet() {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = o;
 }
 $('#shChap').addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; shChap = +b.dataset.ch; $$('#shChap button').forEach((c) => c.setAttribute('aria-pressed', c === b)); const c = shInd.chapters[shChap]; $('#shNote').innerHTML = `<b>${esc(c.t)}</b> · ${ml(c.a)} to ${ml(c.b)}. ${esc(c.d)}`; drawSheet(); });
-$('#shX').onclick = closeSheet; $('#scrim').onclick = closeSheet;
+$('#shX').onclick = closeSheet; $('#scrim').onclick = () => (shRec != null ? closeRec() : closeSheet());
 
 /* ══ Present mode: each tab steps beat by beat (→ / Space / PgDn forward, ← / PgUp back, F or Esc for the full view) ══ */
 const NAME = { infl: 'inflation', ppi: 'producer prices', oil: 'oil', fed: 'Fed rate hikes', curve: 'the yield curve', claims: 'layoffs', credit: 'credit stress', sahm: 'the unemployment trigger' };
@@ -1028,9 +1206,9 @@ document.addEventListener('click', (e) => {
 });
 
 /* ══ Doors, view toggle, keys ══ */
-let door = 'rhythm';
+let door = 'lib';
 function show(dname) {
-  presEnd(); door = dname; $$('.view').forEach((v) => { v.hidden = v.id !== 'd-' + dname; }); $$('.door').forEach((b) => b.setAttribute('aria-current', b.dataset.door === dname ? 'page' : 'false'));
+  presEnd(); tipHide(); door = dname; $$('.view').forEach((v) => { v.hidden = v.id !== 'd-' + dname; }); $$('.door').forEach((b) => b.setAttribute('aria-current', b.dataset.door === dname ? 'page' : 'false'));
   const v = $('#d-' + dname); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
   if (dname === 'rhythm') drawScore(); if (dname === 'rhymes') { drawRecs(); v2(); } if (dname === 'ift') v3(); if (dname === 'earn') drawEarn(); if (dname === 'lib') v5();
   history.replaceState(null, '', '#' + dname);
@@ -1040,6 +1218,7 @@ $('#vClient').onclick = () => { document.body.classList.remove('detail'); $('#vC
 $('#vDetail').onclick = () => { document.body.classList.add('detail'); $('#vClient').setAttribute('aria-pressed', 'false'); $('#vDetail').setAttribute('aria-pressed', 'true'); };
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && shInd) { closeSheet(); return; }
+  if (shRec != null && !e.metaKey && !e.ctrlKey && !e.altKey) { if (e.key === 'Escape') closeRec(); else if (['ArrowRight', 'PageDown'].includes(e.key)) openRec(shRec + 1); else if (['ArrowLeft', 'PageUp'].includes(e.key)) openRec(shRec - 1); else return; e.preventDefault(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey || shInd) return;
   const fwd = ['ArrowRight', 'PageDown', ' '].includes(e.key), back = ['ArrowLeft', 'PageUp'].includes(e.key), full = e.key === 'f' || e.key === 'F' || e.key === 'Escape';
   if (!fwd && !back && !full) return; e.preventDefault();
@@ -1048,11 +1227,11 @@ document.addEventListener('keydown', (e) => {
   if ((door === 'earn' || door === 'lib') && fwd) { presSet(0); return; }
   if (door === 'rhythm') { if (full) clearSel(); else stepEv(fwd ? 1 : -1); }
   if (door === 'rhymes') { if (!full) { sel2 = Math.max(0, Math.min(EPIS.length - 1, sel2 + (fwd ? 1 : -1))); v2(); } }
-  if (door === 'ift') { if (full) { stepN = 4; v3(); } else step3(fwd ? 1 : -1); }
+  if (door === 'ift' && !full) step3(fwd ? 1 : -1);
 });
-let rz; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (door === 'rhythm') drawScore(); if (door === 'rhymes') drawRecs(); if (door === 'earn') drawEarn(); if (door === 'ift') drawIf(); if (shInd) drawSheet(); }); }).observe(document.body);
-v1(); show((location.hash.slice(1) && $('#d-' + location.hash.slice(1))) ? location.hash.slice(1) : 'rhythm');
-window.__er = { show, pick, stepEv, openSheet, closeSheet, step3, presSet, presStep, presEnd, setSig: (k) => { sig = k; stepN = 4; v3(); }, setSel2: (k) => { sel2 = k; v2(); }, detail: (on) => (on ? $('#vDetail') : $('#vClient')).click() };
+let rz; const RO = new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (door === 'rhythm') drawScore(); if (door === 'rhymes') drawRecs(); if (door === 'earn') drawEarn(); if (door === 'ift') drawIf(); if (shInd) drawSheet(); if (shRec != null) drawRecC(); }); }); RO.observe(document.body); RO.observe($('#d-earn .chart')); // the chart area also changes when its stats row fills in
+v1(); show((location.hash.slice(1) && $('#d-' + location.hash.slice(1))) ? location.hash.slice(1) : 'lib');
+window.__er = { show, pick, stepEv, openSheet, closeSheet, step3, presSet, presStep, presEnd, openRec, closeRec, dotCards: () => D.rhymes.flatMap((r) => r.eps.map((e, j) => dotCard(r.id, j))), setSig: (k) => { sig = k; v3(); }, setSel2: (k) => { sel2 = k; v2(); }, detail: (on) => (on ? $('#vDetail') : $('#vClient')).click() };
 }
 
 /* ══ Load: data.json beside the page (refreshed daily), else the copy saved inside this file ══ */
