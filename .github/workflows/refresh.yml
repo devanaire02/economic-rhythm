@@ -4,10 +4,16 @@ on:
   schedule:
     - cron: '7 11 * * *'      # every day, about 5–6 AM Chicago
     - cron: '23 14 * * 1-5'   # weekdays, about 8–9 AM Chicago, after the 7:30 CT release window
+    - cron: '41 21 * * 1-5'   # weekdays, about 3–4 PM Chicago, after Fed decisions and the 9 AM CT releases
+    - cron: '13 3 * * *'      # every evening, about 9–10 PM Chicago: a backup, since GitHub can skip or delay a scheduled run
   workflow_dispatch: {}       # "Run workflow" button for a manual refresh
 
 permissions:
   contents: write
+
+concurrency:                  # one refresh at a time; a second one waits instead of colliding
+  group: refresh
+  cancel-in-progress: false
 
 jobs:
   refresh:
