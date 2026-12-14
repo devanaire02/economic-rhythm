@@ -7,6 +7,9 @@ on:
     - cron: '41 21 * * 1-5'   # weekdays, about 3–4 PM Chicago, after Fed decisions and the 9 AM CT releases
     - cron: '13 3 * * *'      # every evening, about 9–10 PM Chicago: a backup, since GitHub can skip or delay a scheduled run
   workflow_dispatch: {}       # "Run workflow" button for a manual refresh
+  push:
+    branches: [main]
+    paths: ['pipeline/**', 'index.html']   # merged notes or page changes rebuild the page right away
 
 permissions:
   contents: write

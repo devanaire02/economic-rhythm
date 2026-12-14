@@ -14,7 +14,7 @@ import numpy as np, pandas as pd, requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from content import IND, EVENTS, RHYMES, SETUP, TAGS, CHAPTERS, SIGNALS, TOPIC_SIGNAL, NOTE_DATE
+from pack import pack  # the hand-written text in content.py, packed the way the page reads it
 
 KEY = os.environ.get('FRED_API_KEY', '').strip()
 SHILLER = 'https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv'
@@ -106,6 +106,11 @@ def main():
     lat['curve']['since'] = since('T10Y2Y', 'low' if cv.iloc[-1] < prev else 'high'); lat['curve']['dir'] = 'narrowing' if cv.iloc[-1] < prev else 'widening'
     tu = raw['DFEDTARU'].dropna(); chg = tu[tu.diff() != 0]
     lat['ffU']['changed'] = chg.index[-1].strftime('%Y-%m-%d')
+    try:  # each change in the target range over the past three years: [date, size of the move]
+        mv = tu.diff(); mv = mv[mv.notna() & (mv != 0)]; mv = mv[mv.index > tu.index[-1] - pd.DateOffset(years=3)]
+        lat['ffMoves'] = [[d.strftime('%Y-%m-%d'), round(float(x), 2)] for d, x in mv.items()]
+    except Exception as e:
+        print('Fed moves skipped:', e)
     lat['ffU']['prev6'] = round(float(tu[tu.index <= tu.index[-1] - pd.DateOffset(months=6)].iloc[-1]), 2)
     ic = raw['ICSA'].dropna(); lat['claims'] = {'v': int(ic.iloc[-1]), 'date': ic.index[-1].strftime('%Y-%m-%d'),
         'avg4': int(round(ic.iloc[-4:].mean())), 'low52': int(ic.iloc[-52:].min()), 'since': since('ICSA', 'low'), 'sinceHigh': since('ICSA', 'high')}
@@ -114,20 +119,10 @@ def main():
     lat['cpiEst'] = [mi[d.strftime('%Y-%m')] for d in sorted(est_months) if d.strftime('%Y-%m') in mi]
     lat['dataThrough'] = max(raw[s].dropna().index[-1] for s in ['DGS10', 'T10Y2Y', 'BAA10Y']).strftime('%Y-%m-%d')
 
-    ind = []
-    for x in IND:
-        y = dict(x); y['series'] = [{'k': a, 'label': b, 'color': c} for a, b, c in x['series']]
-        y['chapters'] = [{'a': mi[f], 'b': min(mi.get(t, len(months) - 1), len(months) - 1), 't': ti, 'stat': s_, 'd': dd}
-                         for f, t, ti, s_, dd in CHAPTERS.get(x['id'], []) if f in mi]
-        y['signal'] = TOPIC_SIGNAL.get(x['id']); ind.append(y)
-    ev = [{'i': mi[m], 'm': m, 't': t, 'cat': c, 'd': d, 'tags': TAGS.get(m, '').split()} for m, t, c, d in EVENTS if m in mi]
-    rh = []
-    for r in RHYMES:
-        y = dict(r); y['eps'] = [{'i': mi[a], 'label': b, 'out': c, 'from': mi[f], 'to': mi.get(t, len(months) - 1)} for a, b, c, f, t in r['eps'] if a in mi]; rh.append(y)
-    sig = [dict(g, items=[{'label': a, 'v': v} for a, v in g['items']]) for g in SIGNALS]
+    P = pack(months)
     built = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-    out = dict(built=built, noteDate=NOTE_DATE, months=months, s=ser, recs=recs, latest=lat, ind=ind, events=ev,
-               rhymes=rh, setup=SETUP, signals=sig)
+    out = dict(built=built, noteDate=P['noteDate'], months=months, s=ser, recs=recs, latest=lat, ind=P['ind'], events=P['events'],
+               rhymes=P['rhymes'], setup=P['setup'], signals=P['signals'])
     js = json.dumps(out, separators=(',', ':'), ensure_ascii=False)
     with open(os.path.join(ROOT, 'data.json'), 'w', encoding='utf-8') as f: f.write(js)
     page = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()

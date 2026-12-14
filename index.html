@@ -183,6 +183,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .step.now { background: linear-gradient(165deg, var(--side-b), var(--side-a)); color: #fff; border-color: transparent; }
 .step.now .n { color: var(--side-muted); }
 .step.now p { font-family: var(--display); font-size: clamp(1.2rem, .7vw + .8rem, 1.6rem); line-height: 1.4; }
+.step.now p.ctx { font-family: var(--ui); font-size: clamp(.95rem, .25vw + .8rem, 1.1rem); line-height: 1.5; color: rgba(255,255,255,.88); }
 .viz { flex: 1; min-height: 9rem; display: flex; flex-direction: column; justify-content: center; gap: .55rem; }
 .viz .t { font-size: .84rem; color: var(--muted); }
 .bar { display: grid; grid-template-columns: minmax(7rem, 9rem) 1fr; align-items: center; gap: .8rem; font-size: .92rem; }
@@ -523,6 +524,97 @@ const WORD = { stress: 'Flashing', watch: 'Worth watching', good: 'Quiet' };
 const TN = ['good', 'watch', 'stress'];
 const pill = (st) => `<span class="st ${st}"><i></i>${WORD[st]}</span>`;
 const LIVE = {}; ['cpi', 'ppi', 'jobs', 'claims', 'curve', 'fed', 'y10', 'credit', 'oil', 'gdp'].forEach((id) => { LIVE[id] = tile(id); });
+/* ══ Fact lines: worked out from the data on every refresh. The dated analyst note adds the why. ══ */
+const andL = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+const p1 = (v) => v.toFixed(1) + '%';
+const mAdd = (i, k) => { const [y, m] = D.months[i].split('-').map(Number), t = y * 12 + m - 1 + k; return MON[t % 12] + ' ' + Math.floor(t / 12); };
+const qLab = (i) => { const [y, m] = D.months[i].split('-').map(Number); return 'Q' + (Math.floor((m - 1) / 3) + 1) + ' ' + y; };
+const firstIdx = (k) => s[k].findIndex((x) => x != null);
+const lastAsX = (k, i, hi) => { const a = s[k], v = a[i]; for (let j = i - 1; j >= 0; j--) if (a[j] != null && (hi ? a[j] >= v : a[j] <= v)) return j; return -1; };
+// "the highest since Sep 2025" when that is at least `min` months back; '' when it isn't notable
+const ext = (k, i, hi, min = 12) => { const j = lastAsX(k, i, hi), f = firstIdx(k); if (j < 0) return i - f >= 36 ? `the ${hi ? 'highest' : 'lowest'} of any month since ${yr(f)}` : ''; return i - j >= min ? `the ${hi ? 'highest' : 'lowest'} since ${ml(j)}` : ''; };
+const extAny = (k, i, min) => ext(k, i, true, min) || ext(k, i, false, min);
+const thisMo = (i) => (i === N - 1 ? ml(i) + ' so far' : ml(i));
+const CTX = {
+  cpi: () => { const o = [], i = lastIdx('cpi'), v = s.cpi[i], p = s.cpi[i - 1];
+    if (p != null) o.push(Math.abs(v - p) < .05 ? `Headline CPI was unchanged from ${ml(i - 1)}.` : `Headline CPI ${v > p ? 'rose' : 'eased'} from ${p1(p)}${EST.has(i - 1) ? ' (estimated)' : ''} in ${ml(i - 1)}.`);
+    const k = lastIdx('corecpi'), c = s.corecpi[k], c3 = s.corecpi[k - 3], e = extAny('corecpi', k);
+    if (c3 != null) o.push(`Core CPI, which leaves out food and energy, ${Math.abs(c - c3) < .05 ? `is ${p1(c)}, about where it was three months earlier` : `${c > c3 ? 'rose' : 'fell'} to ${p1(c)} from ${p1(c3)} three months earlier`}${e ? ', ' + e : ''}.`);
+    const ep = extAny('corepce', lastIdx('corepce')); if (ep) o.push(`Core PCE is ${ep}.`);
+    return o; },
+  ppi: () => { const i = lastIdx('ppi'), v = s.ppi[i], v3 = s.ppi[i - 3], e = extAny('ppi', i); if (v3 == null) return [];
+    return [e ? `That is ${e}, ${v > v3 ? 'up' : 'down'} from ${sg(v3)} three months earlier.` : `That compares with ${sg(v3)} three months earlier.`]; },
+  jobs: () => { const o = [], i = lastIdx('unrate'), e = extAny('unrate', i); if (e) o.push(`Unemployment is ${e}.`);
+    const k = lastIdx('jobs'), m = +D.months[k].slice(5), y = +D.months[k].slice(0, 4);
+    const avg = (a, b) => { const v = []; for (let j = Math.max(a, 0); j <= b; j++) if (s.jobs[j] != null) v.push(s.jobs[j]); return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null; };
+    const [a, b, la, lb] = m >= 3 ? [avg(k - m + 1, k), avg(k - m - 11, k - m), 'so far in ' + y, 'in ' + (y - 1)] : [avg(k - 11, k), avg(k - 23, k - 12), 'over the past 12 months', 'in the 12 months before'];
+    if (a != null && b != null) o.push(`Payrolls have averaged ${sg(a, 0, 'k')} a month ${la}, against ${sg(b, 0, 'k')} ${lb}.`);
+    const j = s.jobs[k]; if (j != null) o.push(`In ${ml(k)}, payrolls ${j < 0 ? 'fell' : 'rose'} by ${Math.abs(Math.round(j))}k.`);
+    return o; },
+  claims: () => { const i = lastIdx('claims'), e = ext('claims', i, false) || ext('claims', i, true); return e ? [`Averaged over ${i === N - 1 ? 'the weeks so far in ' : ''}${ml(i)}, claims are ${e}.`] : []; },
+  curve: () => { const o = [], i = lastIdx('curve'), v = s.curve[i], lo = lastAsX('curve', i, false), hi = lastAsX('curve', i, true);
+    if (v < 0) { if (i - lo >= 12) o.push(`${thisMo(i)} is the deepest inversion since ${lo < 0 ? yr(firstIdx('curve')) : ml(lo)}.`); }
+    else if (L.curve.dir === 'narrowing' && lo >= 0 && i - lo >= 12) o.push(`${thisMo(i)} is the narrowest month since ${ml(lo)}.`);
+    else if (L.curve.dir === 'widening' && hi >= 0 && i - hi >= 12) o.push(`${thisMo(i)} is the widest month since ${ml(hi)}.`);
+    let jm = -1; for (let j = Math.max(i - 12, 0); j < i; j++) if (s.curve[j] != null && (jm < 0 || (v < s.curve[j] ? s.curve[j] > s.curve[jm] : s.curve[j] < s.curve[jm]))) jm = j;
+    const y2 = s.y2[i], y10 = s.y10[i];
+    if (jm >= 0 && Math.abs(s.curve[jm] - v) >= .2 && y2 != null && y10 != null && s.y2[jm] != null && s.y10[jm] != null) { const w = (d) => `${d >= 0 ? 'risen' : 'fallen'} ${Math.abs(d).toFixed(2)} points`;
+      o.push(`Since ${ml(jm)}, when the curve was ${sg(s.curve[jm], 2, '')}, the 2-year yield has ${w(y2 - s.y2[jm])} and the 10-year yield has ${w(y10 - s.y10[jm])}.`); }
+    if (L.curve3m) o.push(`The 10-year minus 3-month spread, which many economists prefer, is ${sg(L.curve3m.v, 2, '')}${L.curve3m.v < 0 ? ', inverted' : ''}.`);
+    return o; },
+  fed: () => { const mv = L.ffMoves; if (!mv) return [`The latest change in the Fed’s range was on ${dstr(L.ffU.changed)}.`];
+    const t0 = Date.parse(L.ffU.date) - 365 * 864e5, yr1 = mv.filter(([d]) => Date.parse(d) > t0);
+    if (!yr1.length) return [`The Fed hasn’t changed rates in the past 12 months. Its last move was on ${dstr(L.ffU.changed)}.`];
+    const up = yr1.filter(([, x]) => x > 0).length, dn = yr1.filter(([, x]) => x < 0).length, net = yr1.reduce((a, [, x]) => a + x, 0);
+    const n = (k) => ['', 'once', 'twice', 'three times', 'four times', 'five times', 'six times'][k] || k + ' times';
+    return [`Over the past 12 months the Fed has ${andL([up ? 'raised rates ' + n(up) : '', dn ? 'cut ' + n(dn) : ''].filter(Boolean))}, ${Math.abs(net) < .001 ? 'for no net change' : (net > 0 ? 'up ' : 'down ') + Math.abs(net).toFixed(2) + ' points in all'}. The latest move was on ${dstr(L.ffU.changed)}.`]; },
+  y10: () => { const o = [], i = lastIdx('y10'); let jm = -1; for (let j = Math.max(i - 11, 0); j <= i; j++) if (s.y10[j] != null && (jm < 0 || s.y10[j] > s.y10[jm])) jm = j;
+    const e = jm >= 0 ? ext('y10', jm, true, 24) : ''; if (e) o.push(jm === N - 1 ? `This month’s average so far is ${e}.` : `The ${ml(jm)} monthly average was ${e}.`);
+    const e2 = extAny('y2', lastIdx('y2')); if (L.y2) o.push(`The 2-year yield, which tracks where the Fed is headed, is ${L.y2.v.toFixed(2)}%${e2 ? `; its monthly average is ${e2}` : ''}.`);
+    if (L.dfii10) o.push(`After expected inflation, the 10-year pays about ${L.dfii10.v.toFixed(1)}%.`);
+    return o; },
+  credit: () => { const i = lastIdx('baa'), w = s.baa.slice(Math.max(i - 11, 0), i + 1).filter((x) => x != null), o = [];
+    if (w.length) o.push(`Over the past year, the monthly average has ranged from ${Math.min(...w).toFixed(2)} to ${Math.max(...w).toFixed(2)} points.`);
+    if (L.hy) o.push(`The high-yield spread, for riskier borrowers, is ${L.hy.v.toFixed(2)} points.`);
+    return o; },
+  oil: () => { const o = [], i = lastIdx('oil'), v = s.oil[i], big = [];
+    for (let j = Math.max(i - 11, 0); j <= i; j++) if (s.oil[j] != null && s.oil[j] >= 100) big.push(j);
+    if (big.length) { const by = {}; big.forEach((j) => { (by[yr(j)] = by[yr(j)] || []).push(MON[+D.months[j].slice(5) - 1]); }); o.push(`Over the past year, the monthly average topped $100 in ${Object.keys(by).map((y) => andL(by[y]) + ' ' + y).join(', ')}.`); }
+    else { let jm = -1; for (let j = Math.max(i - 11, 0); j <= i; j++) if (s.oil[j] != null && (jm < 0 || s.oil[j] > s.oil[jm])) jm = j; if (jm >= 0) o.push(`Over the past year, the monthly average peaked at $${s.oil[jm].toFixed(0)} in ${ml(jm)}.`); }
+    const nx = [1, 2, 3].map((k) => { const b = s.oil[i + k - 12]; return b ? `${sg((v / b - 1) * 100, 0)} in ${mAdd(i, k)}` : null; }).filter(Boolean);
+    if (nx.length) o.push(`If oil holds near $${v.toFixed(0)}, its 12-month change would be about ${andL(nx)}, because of where prices were a year earlier.`);
+    return o; },
+  gdp: () => { const o = [], k = lastIdx('gdp'), q = [0, 3, 6, 9].map((d) => s.gdp[k - d]).filter((x) => x != null);
+    if (q.length === 4) o.push(`Over the past four quarters, growth averaged ${p1(q.reduce((a, b) => a + b, 0) / 4)} at an annual pace.`);
+    let neg = -1; for (let j = k - 3; j >= 0; j--) if (s.gdp[j] != null && s.gdp[j] < 0) { neg = j; break; }
+    if (neg >= 0) o.push(`The last quarter the economy shrank was ${qLab(neg)}.`);
+    return o; },
+  earnings: () => { const o = [`That compares with a median of ${median(s.pe).toFixed(0)} since 1970.`], a = s.spx, i = lastIdx('spx'); let jm = -1;
+    for (let j = 0; j <= i; j++) if (a[j] != null && (jm < 0 || a[j] >= a[jm])) jm = j;
+    const off = Math.round((1 - a[i] / a[jm]) * 100);
+    o.push(jm === i ? 'The S&P 500’s monthly average is at a record.' : `${i === N - 1 ? 'So far this month, the S&P 500 is averaging' : `In ${ml(i)} the S&P 500 averaged`} ${off < 1 ? 'within 1% of' : off + '% below'} its ${ml(jm)} monthly peak.`);
+    return o; },
+};
+const SIGCTX = { inflation: () => CTX.cpi().slice(0, 2), curve: () => CTX.curve().slice(0, 2), sahm: () => [...CTX.jobs().filter((x) => /^Unemployment/.test(x)).map((x) => x.replace(/^Unemployment is /, 'That is ')), ...CTX.claims()],
+  cuts: () => CTX.fed(), oil: () => CTX.oil().slice(-1), credit: () => CTX.credit().slice(0, 1), earnings: () => CTX.earnings() };
+const ctxOf = (f) => { try { return (f ? f() : []).filter(Boolean); } catch (e) { return []; } };
+// "Today's setup": an item shows only while its condition holds (keys used in pipeline/content.py SETUP)
+const COND = {
+  oilShock: () => lastV('oilyoy') >= CUT.oil.watch,
+  fedHiking: () => L.ffU.v > L.ffU.prev6 && lastV('corepce') > 2,
+  ppiAhead: () => lastV('ppi') > lastV('cpi') + 1.5,
+  y10High: () => L.y10.v >= CUT.y10.watch,
+  curveInverted: () => L.curve.v < CUT.curve.flash,
+  claimsRising: () => L.claims.avg4 / L.claims.low52 >= CUT.claims.watch,
+  creditWide: () => LEVEL.baa(L.baa.v) >= 1,
+  sahmRising: () => lastV('sahm') >= CUT.sahm.watch,
+  claimsLow: () => L.claims.avg4 / L.claims.low52 < CUT.claims.watch,
+  creditCalm: () => LEVEL.baa(L.baa.v) === 0,
+  curvePositive: () => L.curve.v >= CUT.curve.flash,
+  growthStrong: () => L.gdp.v >= 2,
+};
+const setupList = (a) => (a || []).map((x) => (typeof x === 'string' ? [null, x] : x)).filter(([c]) => { if (!c) return true; try { return !!(COND[c] && COND[c]()); } catch (e) { return false; } }).slice(0, 4).map(([, x]) => x);
+const lis = (a, none) => (a.length ? a : [none]).map((x) => `<li>${esc(x)}</li>`).join('');
 function spark(id, st) {
   const I = indOf(id), k = I.series[0].k, li = lastIdx(k), a = Math.max(0, li - 120), cp = I.clamp ? I.clamp[1] : Infinity;
   let lo = Infinity, hi = -Infinity; for (let i = a; i <= li; i++) { const v = s[k][i]; if (v != null) { lo = Math.min(lo, Math.min(v, cp)); hi = Math.max(hi, Math.min(v, cp)); } }
@@ -646,7 +738,7 @@ function recNote(i) { if (s.usrec[i] === 1) return 'Already in one'; const r = D
 function moment() {
   const el = $('#moment');
   if (sel == null) {
-    el.innerHTML = `<div style="grid-column:1 / 3"><p class="eyebrow">Today’s setup · ${esc(NOTE)}</p><div class="echo"><div><h3>Echoes of the past</h3><ul>${D.setup.similar.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="diff"><h3>What’s different this time</h3><ul>${D.setup.different.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div><div class="nav"><button class="btn primary" id="walk">Walk through the events →</button><span class="keys">→ / ← step · F full view</span></div>`;
+    el.innerHTML = `<div style="grid-column:1 / 3"><p class="eyebrow">Today’s setup · ${esc(NOTE)}</p><div class="echo"><div><h3>Echoes of the past</h3><ul>${lis(setupList(D.setup.similar), 'None of the usual echoes shows up in today’s readings')}</ul></div><div class="diff"><h3>What’s different this time</h3><ul>${lis(setupList(D.setup.different), 'Nothing stands apart from past setups today')}</ul></div></div></div><div class="nav"><button class="btn primary" id="walk">Walk through the events →</button><span class="keys">→ / ← step · F full view</span></div>`;
     $('#walk').onclick = () => stepEv(1);
     return;
   }
@@ -758,7 +850,7 @@ function v3() {
   $('#steps').innerHTML = `<div class="step s1"><div class="lhs"><span class="n">1 · If</span><p class="big">${esc(x.ifText)}</p><div class="cnt" id="ifcnt"></div></div><div class="ifchart"><svg id="ifc" aria-hidden="true"></svg></div></div>
     <div class="step ${off(2)}"><span class="n">2 · What followed historically</span><p>${esc(x.then)}</p>${viz}</div>
     <div class="step ${off(3)}"><span class="n">3 · Trade-offs investors weighed</span><ul>${x.weigh.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>
-    <div class="step now ${off(4)}"><span class="n">4 · Where it stands today · ${esc(through)}</span><p>${esc(LV.txt)}</p><span class="st ${LV.tone}" style="align-self:flex-start"><i></i>${TONE[LV.tone]}</span><span class="note" style="color:var(--side-muted);margin-top:auto"><b style="color:var(--side-muted)">${esc(NOTE)}:</b> ${esc(x.today)}</span></div>`;
+    <div class="step now ${off(4)}"><span class="n">4 · Where it stands today · ${esc(through)}</span><p>${esc(LV.txt)}</p>${(() => { const c = ctxOf(SIGCTX[x.id]); return c.length ? `<p class="ctx">${esc(c.join(' '))}</p>` : ''; })()}<span class="st ${LV.tone}" style="align-self:flex-start"><i></i>${TONE[LV.tone]}</span>${x.today ? `<span class="note" style="color:var(--side-muted);margin-top:auto"><b style="color:var(--side-muted)">${esc(NOTE)}:</b> ${esc(x.today)}</span>` : ''}</div>`;
   $('#k3').textContent = `Signal ${sig + 1} of ${D.signals.length} · step ${Math.min(stepN, 4)} of 4`;
   drawIf();
 }
@@ -840,7 +932,7 @@ let shInd = null, shChap = -1;
 function openSheet(id) {
   const x = indOf(id); if (!x) return; shInd = x; shChap = -1;
   const lv = LIVE[id]; $('#shEb').textContent = 'Indicator · ' + x.theme; $('#shT').textContent = x.label; $('#shV').innerHTML = `${esc(lv.v)}<small>${esc(lv.d)} · ${WORD[lv.st]}</small>`;
-  $('#qWhat').textContent = x.what; $('#qWhy').textContent = x.why; $('#qNow').innerHTML = lv.now + `<span class="note"><b>${esc(NOTE)}:</b> ${esc(x.now)}</span>`; $('#qHist').textContent = x.rhythm;
+  $('#qWhat').textContent = x.what; $('#qWhy').textContent = x.why; $('#qNow').innerHTML = lv.now + ctxOf(CTX[id]).map((q) => ' ' + esc(q)).join('') + (x.now ? `<span class="note"><b>${esc(NOTE)}:</b> ${esc(x.now)}</span>` : ''); $('#qHist').textContent = x.rhythm;
   $('#qHood').textContent = x.hood; $('#qIds').innerHTML = `<code>${esc(x.fred)}</code>` + (RULE_TXT[id] ? `<div style="margin-top:.35rem">Signal rule: ${esc(RULE_TXT[id])}</div>` : '');
   $('#shChap').innerHTML = x.chapters.map((c, k) => `<button data-ch="${k}" aria-pressed="false">${esc(c.t)}</button>`).join('');
   $('#shNote').textContent = x.chapters.length ? 'Select a chapter to see that stretch of history.' : '';
