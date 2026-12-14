@@ -6,7 +6,7 @@ An AAI Research Intelligence macro dashboard. FRED data refreshes itself every m
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The page. It loads `data.json` from the same folder. |
+| `index.html` | The page: five tabs (The rhythm, Rhymes, If this then that, Earnings, The indicators). It loads `data.json` from the same folder. Fonts are built in, so it makes no other outside requests. |
 | `data.json` | All the data, rebuilt every morning by the refresh job. |
 | `economic-rhythm-standalone.html` | One file with the data inside it. Double-click it to open it offline or email it. It's current as of the last refresh. |
 | `pipeline/build.py` | Pulls every series from FRED plus the long-run S&P 500 file, computes the indicators, and writes the two files above. |
@@ -30,8 +30,13 @@ An AAI Research Intelligence macro dashboard. FRED data refreshes itself every m
 
 ## What updates on its own and what doesn't
 
-- **Automatic:** every number, chart, tile status ("Flashing / Watch / Quiet"), the "where it stands" lines, the signal board and the "Today · live" boxes.
-- **Dated analyst notes:** the per-topic notes, the "Echoes of the past / What's different" lists and new event pins. They live in `pipeline/content.py`, with the date at the top (`NOTE_DATE`). When the story changes, ask Claude to refresh them, then upload the new `content.py`.
+- **Automatic:** every number, chart and status ("Flashing / Worth watching / Quiet"), the signal board, the lead times in "the usual order before a recession", the "Today" lines in If this, then that, and each indicator's "Where it stands now."
+- **Dated analyst notes:** the per-topic notes, the "Echoes of the past / What's different" lists and new event pins. They live in `pipeline/content.py`, with the date at the top (`NOTE_DATE`). The page always shows a note with its date and adds "may be out of date" once the data is more than 45 days newer than the note. When the story changes, ask Claude to refresh them, then upload the new `content.py`.
+- **Signal cut-offs:** every "Flashing" and "Worth watching" line sits in one block near the top of the script in `index.html` (look for `Signal rules`). The Detail view shows each rule in words.
+
+## Presenting
+
+The rhythm, Rhymes, Earnings and The indicators each have a **Present** button that steps through the tab a beat at a time, with a caption for each beat. → / Space / Page Down go forward, ← / Page Up go back, and F or Esc jumps to the full view. Presentation clickers work too. On Earnings and The indicators, pressing → starts presenting. If this, then that steps the same way on its own.
 
 ## Data notes
 
