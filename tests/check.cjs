@@ -33,7 +33,7 @@ const BANNED = /\b(will|should|needs?|must|Fidelity|PWM)\b/i;
       E.show('rhythm'); await wait(100); out.notes.setup = txt('#moment');
       E.show('ift'); await wait(100);
       for (let k = 0; k < document.querySelectorAll('#iflist [data-sig]').length; k++) {
-        E.setSig(k); await wait(60); const n = document.querySelector('#d-ift .step.now');
+        E.setSig(k); await wait(60); const n = document.querySelector('#ifnow');
         out.notes.signal.push(txt(`#iflist [data-sig="${k}"] span`) + ' :: ' + n.innerText.replace(/\s+/g, ' '));
         if (n.scrollHeight > n.clientHeight + 2) out.overflow.push('signal ' + (k + 1) + ' "Where it stands today" box');
         out.texts.push(n.innerText);

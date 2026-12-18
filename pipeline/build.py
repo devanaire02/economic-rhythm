@@ -125,11 +125,18 @@ def main():
                rhymes=P['rhymes'], setup=P['setup'], signals=P['signals'], recNotes=P['recNotes'])
     js = json.dumps(out, separators=(',', ':'), ensure_ascii=False)
     with open(os.path.join(ROOT, 'data.json'), 'w', encoding='utf-8') as f: f.write(js)
-    page = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    page = inline_fonts(open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read())
     a = page.index('<script id="snap" type="application/json">') + len('<script id="snap" type="application/json">'); b = page.index('</script>', a)
     safe = js.replace('</', '<\\/')
     with open(os.path.join(ROOT, 'economic-rhythm-standalone.html'), 'w', encoding='utf-8') as f: f.write(page[:a] + safe + page[b:])
     print(f'built {built}: {len(months)} months, data through {lat["dataThrough"]}, {len(js)//1024} KB')
+
+def inline_fonts(page):
+    """The standalone copy works offline, so fonts.css goes inside it."""
+    css, tag = os.path.join(ROOT, 'fonts.css'), '<link rel="stylesheet" href="fonts.css">'
+    if tag in page and os.path.exists(css):
+        page = page.replace(tag, '<style>\n' + open(css, encoding='utf-8').read() + '\n</style>', 1)
+    return page
 
 if __name__ == '__main__':
     main()

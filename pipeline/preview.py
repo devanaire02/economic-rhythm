@@ -17,6 +17,8 @@ d = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
 d.update(pack(d['months']))
 js = json.dumps(d, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
 page = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+css, link = os.path.join(ROOT, 'fonts.css'), '<link rel="stylesheet" href="fonts.css">'
+if link in page and os.path.exists(css): page = page.replace(link, '<style>\n' + open(css, encoding='utf-8').read() + '\n</style>', 1)
 tag = '<script id="snap" type="application/json">'
 a = page.index(tag) + len(tag); b = page.index('</script>', a)
 open(out, 'w', encoding='utf-8').write(page[:a] + js + page[b:])
