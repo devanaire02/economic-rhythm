@@ -1338,7 +1338,7 @@ window.__er = { show, pick, stepEv, openSheet, closeSheet, step3, presSet, presS
 let booted = false;
 const start = (d) => { booted = true; boot(d); };
 const snapText = $('#snap').textContent.trim();
-const fallback = () => { if (snapText) start(JSON.parse(snapText)); else { $('#h1').textContent = 'The figures didn’t load.'; $('#w1').textContent = 'Try reloading the page, or open it from its web link.'; } };
+const fallback = () => { if (snapText) start(JSON.parse(snapText)); else { const v = $('#d-lib'); v.hidden = false; v.querySelector('.headline').textContent = 'The figures didn’t load.'; v.querySelector('.lead').textContent = 'Try reloading the page, or open it from its web link.'; $('#libnow').style.display = 'none'; $('.pbtn').style.display = 'none'; } };
 if (location.protocol === 'file:') fallback();
 else fetch('data.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(start).catch((e) => { if (booted) throw e; fallback(); });
 }
