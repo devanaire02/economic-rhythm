@@ -19,7 +19,7 @@
 #
 # The page flags the note "(may be out of date)" once the data is 45 days newer than NOTE_DATE.
 # Framing rules: historical context, never "will / need / should"; no advice.
-NOTE_DATE = 'Dec 13, 2026'
+NOTE_DATE = 'Dec 16, 2026'
 
 IND = [
  dict(id='cpi', label='Inflation', theme='Inflation', fred='CPIAUCSL · PCEPILFE',
@@ -27,7 +27,7 @@ IND = [
   unit='%', thr=2, thrLabel='Fed target 2%',
   what='How fast everyday prices are rising compared with a year ago. CPI is the headline number in the news; core PCE strips out food and energy and is the measure the Fed targets at 2%.',
   why='Inflation decides what the Fed does with rates, and rates move nearly every asset. Pros watch the direction over the last three to six months more than the 12-month number, because it turns first.',
-  now='This year’s rise began with oil, after the war with Iran disrupted the Strait of Hormuz. Pros watch core prices for signs that an energy shock is spreading into everything else, as it did in the 1970s.',
+  now='This year’s rise began with oil, after the war with Iran disrupted the Strait of Hormuz. An 8.6% drop in gasoline pulled November’s index down for the month. Pros watch core prices for signs the energy shock is spreading, as in the 1970s.',
   rhythm='Inflation surges have tended to end one of two ways: the Fed raises rates until demand cools (1974, 1980–82, 2022–23), or a supply shock fades on its own. The 1970s showed how a second wave can follow if policy eases too early.',
   hood='BLS never collected October 2025 CPI because of the government shutdown, so October 2026’s 12-month rate is an estimate (Oct 2025 index interpolated). Pros also watch the 3-month annualized rate and “sticky” vs “flexible” prices. CPI seasonal factors are revised every February.'),
  dict(id='ppi', label='Producer prices', theme='Inflation', fred='PPIFIS', detailOnly=True,
@@ -35,7 +35,7 @@ IND = [
   unit='%', thr=2, thrLabel='2%',
   what='What businesses receive for the goods and services they sell, before anything reaches a store shelf. Think of it as inflation earlier in the pipeline.',
   why='When producer prices rise faster than consumer prices, businesses are absorbing costs they haven’t passed on yet. That gap tends to show up later, either as higher consumer prices or as thinner profit margins.',
-  now='Energy has been the biggest driver: in October, producer energy prices were up about 37% from a year earlier. Producer prices tend to reflect a move in oil within a month or two.',
+  now='Energy has been the biggest driver. In November, producer energy prices fell 6.8% for the month as gasoline dropped, but prices excluding food and energy rose 0.4%, twice what economists had forecast.',
   rhythm='The last time producer prices ran this far ahead of consumer prices was 2021–22. Consumer inflation caught up over the following year.',
   hood='Final-demand PPI only begins in Nov 2009 on this basis; for older history pros use PPI All Commodities (PPIACO, since 1913). PPI is energy-heavy and volatile, so a 3-month average is common.'),
  dict(id='jobs', label='Jobs', theme='Labor', fred='UNRATE · U6RATE · PAYEMS',
@@ -67,7 +67,7 @@ IND = [
   unit='%', thr=0, thrLabel='Real rate 0',
   what='The Fed’s short-term interest rate, its main brake pedal. Subtracting inflation gives the “real” rate: how tight policy actually is.',
   why='Higher real rates slow borrowing, hiring and spending, usually with a lag of one to two years. Markets react to where the Fed is going more than where it is.',
-  now='The September and December hikes came as the oil shock pushed inflation further above the 2% target. Kevin Warsh became Fed chair in May. After inflation, policy is only mildly restrictive by this simple measure.',
+  now='The September and December hikes came as the oil shock pushed inflation further above the 2% target. Kevin Warsh, chair since May, said in December that inflation remained too high, and officials’ projections showed more hikes in 2027.',
   rhythm='Rising real policy rates came before the slowdowns of 1981–82, 1990, 2000 and 2007. The Fed hiking into an oil shock is the setup of 1974 and 1980. In 1994–95 it hiked hard and the economy kept growing.',
   hood='“Neutral” (the rate that neither speeds nor slows the economy) is unknown and debated. FEDFUNDS is a monthly average of the effective rate; the target range is DFEDTARU/DFEDTARL.'),
  dict(id='y10', label='10-yr Treasury', theme='Rates', fred='DGS10 · DGS2',
@@ -83,7 +83,7 @@ IND = [
   unit=' pts', thr=None,
   what='The extra interest companies pay to borrow compared with the government. When lenders get nervous, that extra cost rises.',
   why='Credit markets often crack before stock markets do. A fast widening of spreads alongside other warnings has been a common thread before recessions.',
-  now='Spreads have stayed low through this year’s oil shock, two Fed hikes and November’s stock selloff: lenders are not demanding much extra to lend to companies.',
+  now='Spreads have stayed low through this year’s oil shock, two Fed hikes and the stock selloff that began in November: lenders are not demanding much extra to lend to companies.',
   rhythm='The spread rose above 3 points around the 2001 and 2008 recessions and in 2020, and stayed high for years after 2008. It also crossed 3 in 1986 and 2015–16 without a recession; 2015–16 was an energy-sector scare.',
   hood='Moody’s Baa spread (daily since 1986) is used for long history because ICE BofA high-yield spreads on FRED now show only a rolling 3-year window. The high-yield spread (BAMLH0A0HYM2) tracks riskier borrowers.'),
  dict(id='oil', label='Oil', theme='Energy', fred='WTISPLC · DCOILWTICO',
@@ -91,7 +91,7 @@ IND = [
   unit='$', thr=None,
   what='The price of a barrel of U.S. crude. It works like a tax on consumers and businesses when it rises quickly.',
   why='Fast oil spikes squeeze spending and push inflation up at the same time, which puts the Fed in a bind.',
-  now='Oil jumped after the war with Iran began on February 28 and tanker traffic through the Strait of Hormuz collapsed, then spiked again in the fall. A supply shock like this is different from a rebound after a crash.',
+  now='Oil jumped after the war with Iran began on February 28 and Hormuz tanker traffic collapsed, then spiked again in the fall. On December 11 it hit its lowest since August on hopes the conflict would ease, though tanker attacks continued.',
   rhythm='Since 1970 oil rose 50% or more in a year ten times. A recession followed within about two years in 1973–74, 1980, 1990, 2001 and 2007. It didn’t in 1987, 2003, 2017 or 2021, and two of those (2017, 2021) were just rebounds from a crash the year before. 2026’s spike is a supply disruption, not a rebound.',
   hood='Long history uses WTISPLC (monthly, from 1946); daily WTI (DCOILWTICO) begins in 1986. The U.S. economy uses far less oil per dollar of output than in the 1970s, which has softened the blow of recent spikes.'),
  dict(id='gdp', label='Growth', theme='Growth', fred='A191RL1Q225SBEA',
@@ -297,7 +297,7 @@ CHAPTERS = {
   ('2014-06','2016-06','The shale glut','min','U.S. shale output and an OPEC price war took oil from over $100 to under $30.'),
   ('2020-01','2020-12','The pandemic','min','Futures briefly traded below zero in April 2020; the monthly average was about $17.'),
   ('2021-06','2022-12','Russia invades Ukraine','max','Sanctions and supply fears pushed oil above $100 and fed the 2022 inflation peak.'),
-  ('2025-06','now','Hormuz','max','War with Iran disrupted the Strait of Hormuz. WTI went from the low $60s to about $100 by April, and back above $100 in October.')],
+  ('2025-06','now','Hormuz','max','War with Iran disrupted the Strait of Hormuz. WTI went from the low $60s to about $100 by April, and back above $100 in October. It eased in December on hopes of de-escalation.')],
  'gdp': [
   ('1980-01','1983-06','The double dip','min','Two recessions in three years as the Fed broke inflation, then a powerful recovery.'),
   ('2007-06','2010-06','The Great Recession','min','Output fell at an 8.5% annualized rate in late 2008, the worst quarter in decades at the time.'),
@@ -343,12 +343,12 @@ SIGNALS = [
   vizTitle='Times the corporate spread topped 3 points', viz='dots',
   items=[('1986','no'),('2001','yes'),('2008','yes'),('2015','no'),('2020','yes')],
   weigh=['Higher yields on corporate bonds versus higher default risk','Investment-grade quality versus high-yield','Credit stress has often shown up before stocks fall'],
-  today='Calm through the oil shock, two Fed hikes and November’s stock selloff.', tone='good'),
+  today='Calm through the oil shock, two Fed hikes and the stock selloff that began in November.', tone='good'),
  dict(id='earnings', topic='gdp', ifText='Earnings keep growing',
   then='Since 1970, S&P 500 earnings grew about 7.2% a year and the index price about 8.2%. Over decades, prices followed earnings. Year to year, investor mood (the price-to-earnings ratio) did most of the swinging.',
   vizTitle='Average yearly growth since 1970', viz='bars', unit='%',
   items=[('S&P 500 earnings',7.2),('S&P 500 price',8.2)],
   weigh=['Paying today’s price for each dollar of earnings versus the long-run median near 19 times','Earnings growth concentrated in a few AI-driven sectors versus broad growth','Spreading money across what’s priced high and what isn’t'],
-  today='Earnings growth has been concentrated in AI-related sectors.', tone='good'),
+  today='Earnings growth has been concentrated in AI-related sectors. Worries about AI spending weighed on tech stocks again in mid-December.', tone='good'),
 ]
 TOPIC_SIGNAL = {'cpi':'inflation','ppi':'inflation','jobs':'sahm','claims':'sahm','curve':'curve','fed':'cuts','y10':'earnings','credit':'credit','oil':'oil','gdp':'earnings'}
