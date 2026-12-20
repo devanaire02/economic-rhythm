@@ -73,10 +73,13 @@ body.presenting .pbtn, body.presenting .seg { display: none; }
 .view.enter > :not(.now) { animation: vin .55s var(--ease) both; } @keyframes vin { from { opacity: 0; transform: translateY(6px); } }
 .head { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2.4rem; padding: clamp(1.3rem, 2.6vh, 2.7rem) var(--gap) clamp(.9rem, 1.6vh, 1.6rem) var(--pad); }
 .head .txt { flex: 1 1 34rem; min-width: 0; }
-.where { margin: 0 0 .65rem; font-size: .9rem; color: var(--muted); }
+.where { margin: .7rem 0 0; font-size: .9rem; color: var(--muted); }
+/* the kicker: the setup in gold capitals over a plain statement */
+.kicker { display: flex; align-items: center; gap: 1rem; margin: 0 0 .6rem; font: 500 clamp(1rem, 1.1vw, 1.3rem)/1.2 var(--ui); font-stretch: 118%; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); }
+.kicker::before { content: ""; flex: none; width: 3rem; height: 1.5px; background: currentColor; }
 .headline { margin: 0; font-family: var(--display); font-weight: 300; font-size: clamp(2.3rem, 2.2vw + .8rem, 3.6rem); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; max-width: 26ch; font-optical-sizing: auto; }
-.headline i { font-style: italic; color: var(--gold); }
-.headline em { font-style: italic; color: var(--cop); }
+.headline i, .headline em { font-style: normal; color: inherit; }
+.headline b { font-weight: 500; }
 .lead { margin: .9rem 0 0; font-size: 1.04rem; line-height: 1.55; color: var(--soft); max-width: 66ch; }
 .ctl { display: flex; flex-direction: column; align-items: flex-end; gap: .55rem; }
 .chips { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
@@ -96,7 +99,7 @@ body.presenting .pbtn, body.presenting .seg { display: none; }
 .now .ctx { margin: .4rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--o-soft); }
 .now .note { margin-top: auto; padding-top: 1.2rem; font-size: .86rem; line-height: 1.5; color: var(--o-mute); }
 .now .note b { color: var(--o-ink); font-weight: 500; }
-.now .say em { font-style: italic; color: var(--o-cop); } .now .say i { font-style: italic; color: var(--o-gold); }
+.now .say em { font-style: normal; color: var(--o-cop); } .now .say i { font-style: normal; color: var(--o-gold); }
 .okey { list-style: none; margin: 1rem 0 0; padding: .9rem 0 0; border-top: 1px solid var(--o-rule); display: grid; gap: .45rem; font-size: .9rem; color: var(--o-soft); }
 .okey li { display: flex; align-items: center; gap: .65rem; }
 .mk { display: inline-block; width: .62rem; height: .62rem; border-radius: 50%; flex: none; }
@@ -393,8 +396,9 @@ body.presenting .ctl .chips { display: none; }
 <section class="view" id="d-rhythm" hidden>
   <div class="head">
     <div class="txt">
-      <p class="where" id="w1"></p>
+      <p class="kicker">The rhythm</p>
       <h1 class="headline" id="h1"></h1>
+      <p class="where" id="w1"></p>
       <p class="lead" style="max-width:74ch">Eight signals, month by month since 1970, with today’s readings in the dark column on the right. The lower five are in the order they have usually lit up before a recession. Open up to four to see the numbers behind the colors, or click any month to set it beside today.</p>
     </div>
     <div class="ctl">
@@ -414,8 +418,9 @@ body.presenting .ctl .chips { display: none; }
 <!-- ═════ Rhymes ═════ -->
 <section class="view" id="d-rhymes" hidden>
   <div class="head"><div class="txt">
+    <p class="kicker">Rhymes</p>
+    <h1 class="headline">History doesn’t repeat, but it often rhymes.</h1>
     <p class="where" id="w2"></p>
-    <h1 class="headline">History doesn’t repeat, but it often <i>rhymes</i>.</h1>
     <p class="lead">Each dot is a time the signal fired since 1970. Filled copper: a recession followed within about two years. Open: it didn’t. The misses stay on the page on purpose.</p>
   </div></div>
   <aside class="now" id="rhnow"></aside>
@@ -431,8 +436,9 @@ body.presenting .ctl .chips { display: none; }
 <!-- ═════ If this, then that ═════ -->
 <section class="view" id="d-ift" hidden>
   <div class="head"><div class="txt">
+    <p class="kicker">Signals</p>
+    <h1 class="headline">If this, then that.</h1>
     <p class="where" id="w3"></p>
-    <h1 class="headline">If this, then <i>that</i>.</h1>
     <p class="lead">Seven signals. For each: what followed historically, the trade-offs investors weighed, and where it stands today. History as context, not a forecast.</p>
   </div></div>
   <aside class="now" id="ifnow" aria-live="polite"></aside>
@@ -447,8 +453,9 @@ body.presenting .ctl .chips { display: none; }
 <!-- ═════ Earnings ═════ -->
 <section class="view" id="d-earn" hidden>
   <div class="head"><div class="txt">
+    <p class="kicker">Earnings</p>
+    <h1 class="headline">Over decades, stock prices have followed earnings.</h1>
     <p class="where" id="w4"></p>
-    <h1 class="headline">Over decades, stock prices have followed <i>earnings</i>.</h1>
     <p class="lead">The S&amp;P 500’s price (gold) and its companies’ earnings (black), both set to 1 in January 1970, on a log scale. The gap between the lines is the price-to-earnings ratio doing the swinging.</p>
   </div></div>
   <aside class="now" id="enow"><p class="k">Since January 1970</p><div class="stats" id="es"></div><h3>Recessions</h3><p class="k">The grey bands on the chart. Select one for its story.</p><div class="rbar" id="erb"></div></aside>
@@ -459,8 +466,9 @@ body.presenting .ctl .chips { display: none; }
 <!-- ═════ The indicators ═════ -->
 <section class="view" id="d-lib" hidden>
   <div class="head"><div class="txt">
+    <p class="kicker">The indicators</p>
+    <h1 class="headline">Ten economic indicators, and what each one tells us.</h1>
     <p class="where" id="w5"></p>
-    <h1 class="headline">Ten economic indicators, and what each one <i>tells us</i>.</h1>
     <p class="lead">What it is, why professionals watch it, where it stands now, and what history says. Each line covers the last ten years, recessions shaded. Select one for its full story.</p>
   </div></div>
   <aside class="now" id="libnow"></aside>
@@ -527,7 +535,7 @@ const through = dstr(L.dataThrough);
 const foot = `Sources: FRED (BLS, BEA, Federal Reserve, Treasury, Moody’s, EIA), Robert Shiller’s long-run S&amp;P 500 file, NBER recession dates. Data through ${esc(through)} · refreshed ${esc(dstr(D.built.slice(0, 10)))} · hand-written notes dated ${esc(D.noteDate)}. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. · Educational illustration · Not tax or investment advice · ${esc(D.built.slice(0, 4))}`;
 ['#f1', '#f2', '#f3', '#f4', '#f5'].forEach((q) => { $(q).innerHTML = foot; });
 $('#asof').textContent = 'Data through ' + through;
-['#w1', '#w2', '#w3', '#w4', '#w5'].forEach((q, k) => { $(q).textContent = ['The rhythm', 'Rhymes', 'If this, then that', 'Earnings', 'The indicators'][k] + ' · data through ' + through; });
+['#w1', '#w2', '#w3', '#w4', '#w5'].forEach((q) => { $(q).textContent = 'Data through ' + through; });
 
 /* forward-fill the last few months so slow releases don't blank today's column */
 const FF = {}; Object.keys(s).forEach((k) => { const a = s[k].slice(); for (let i = N - 4; i < N; i++) if (a[i] == null && a[i - 1] != null) a[i] = a[i - 1]; FF[k] = a; });
