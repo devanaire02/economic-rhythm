@@ -39,7 +39,8 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 
 /* ── The top bar ── */
 .topbar { position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 2rem; padding: .55rem var(--pad); min-height: 4.4rem; color: var(--o-ink); background: radial-gradient(130% 320% at 72% 0%, #343331 0%, #171717 48%, #0b0b0b 100%); }
-.brand { display: flex; align-items: center; gap: .85rem; white-space: nowrap; font-size: .78rem; font-stretch: 122%; letter-spacing: .16em; text-transform: uppercase; color: var(--o-gold); }
+.brand { display: flex; align-items: center; gap: .85rem; white-space: nowrap; font-size: .78rem; font-stretch: 122%; letter-spacing: .16em; text-transform: uppercase; color: var(--o-gold); text-decoration: none; cursor: pointer; }
+a.brand:focus-visible { outline: 1px solid var(--o-gold); outline-offset: 5px; }
 .brand b { font-weight: 500; color: var(--o-ink); }
 @media (max-width: 1500px) { .brand .ri { display: none; } }
 #seal { width: 2.5rem; height: 2.5rem; overflow: visible; flex: none; }
@@ -380,7 +381,7 @@ body.presenting .ctl .chips { display: none; }
 <body>
 
 <header class="topbar">
-  <div class="brand"><svg id="seal" viewBox="-52 -52 104 104" aria-hidden="true"></svg><span class="wm"><b>A.A.I.</b><span class="ri"> Research Intelligence</span></span><span class="tool">The Economic Rhythm</span></div>
+  <a class="brand" id="homeLink" href="#lib" aria-label="Back to the start"><svg id="seal" viewBox="-52 -52 104 104" aria-hidden="true"></svg><span class="wm"><b>A.A.I.</b><span class="ri"> Research Intelligence</span></span><span class="tool">The Economic Rhythm</span></a>
   <nav class="doors" aria-label="Sections">
     <button class="door" data-door="lib">The indicators</button><button class="door" data-door="rhythm">The rhythm</button><button class="door" data-door="rhymes">Rhymes</button><button class="door" data-door="ift">If this, then that</button><button class="door" data-door="earn">Earnings</button>
   </nav>
@@ -1311,6 +1312,7 @@ document.addEventListener('click', (e) => {
 
 /* ══ Doors, view toggle, keys ══ */
 let door = 'lib';
+document.addEventListener('click', (e) => { const h = e.target.closest('#homeLink'); if (!h) return; e.preventDefault(); show('lib'); window.scrollTo(0, 0); h.blur(); });
 function show(dname) {
   presEnd(); tipHide(); door = dname; $$('.view').forEach((v) => { v.hidden = v.id !== 'd-' + dname; }); $$('.door').forEach((b) => b.setAttribute('aria-current', b.dataset.door === dname ? 'page' : 'false'));
   const v = $('#d-' + dname); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
