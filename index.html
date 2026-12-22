@@ -376,12 +376,21 @@ body.presenting .ctl .chips { display: none; }
 #score .hint { fill: var(--dim); font-size: .76rem; }
 #rnow .okey { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; }
 
+/* back to the page that opens every tool */
+.alltools{display:inline-flex;align-items:center;gap:.55rem;flex:none;margin-right:auto;padding:.6rem .95rem .6rem .85rem;border:1px solid rgba(220,188,124,.38);font:400 .92rem/1.1 Archivo,sans-serif;font-stretch:100%;letter-spacing:0;text-transform:none;white-space:nowrap;text-decoration:none;color:rgba(255,253,248,.84);transition:color .25s,border-color .25s}
+.alltools::before{content:"";width:.45rem;height:.45rem;border:solid #dcbc7c;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+.alltools:hover{color:#fffdf8;border-color:#dcbc7c}.alltools:focus-visible{outline:1px solid #dcbc7c;outline-offset:4px}
+body.presenting .alltools,body.present .alltools{display:none}@media print{.alltools{display:none!important}}
+.alltools{margin-right:0}
+@media (max-width:1880px){.topbar{column-gap:1.1rem}.door{padding-inline:.6rem}}
+@media (max-width:1400px){.door{padding-inline:.5rem}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <a class="brand" id="homeLink" href="#lib" aria-label="Back to the start"><svg id="seal" viewBox="-52 -52 104 104" aria-hidden="true"></svg><span class="wm"><b>A.A.I.</b><span class="ri"> Research Intelligence</span></span><span class="tool">The Economic Rhythm</span></a>
+  <a class="alltools" href="https://devanaire02.github.io/aai-research-intelligence/">All tools</a>
   <nav class="doors" aria-label="Sections">
     <button class="door" data-door="lib">The indicators</button><button class="door" data-door="rhythm">The rhythm</button><button class="door" data-door="rhymes">Rhymes</button><button class="door" data-door="ift">If this, then that</button><button class="door" data-door="earn">Earnings</button>
   </nav>
