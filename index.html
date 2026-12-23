@@ -402,11 +402,10 @@ body.presenting .alltools,body.present .alltools{display:none}@media print{.allt
 .aai-all:focus-visible,.aai-home:focus-visible{outline:1px solid #dcbc7c!important;outline-offset:4px!important}
 .aai-tool{flex:none;min-width:0;overflow:hidden;text-overflow:ellipsis;margin:0 0 0 calc(1.2*var(--hu))!important;padding:0 0 0 calc(1.1*var(--hu))!important;border:0!important;border-left:1px solid rgba(220,188,124,.45)!important;background:none!important;font:300 calc(1.25*var(--hu))/1.2 'Newsreader',Georgia,serif!important;font-style:normal!important;font-stretch:100%!important;letter-spacing:0!important;text-transform:none!important;color:#fffdf8!important;white-space:nowrap!important}
 }
-/* the tabs share the top row; the tool name shows when there is room for it */
+/* wide windows: the tabs share the top row with the tool name */
 @media screen{.aai-top{flex-wrap:nowrap!important}.aai-top .doors{flex:none;flex-wrap:nowrap;margin:0 0 0 calc(2*var(--hu))}.aai-top .tools{margin-left:auto;padding-left:calc(1.5*var(--hu))}}
-@media screen and (max-width:1999px){.aai-top .aai-tool{display:none}}
-/* narrow windows: the tabs take a second row, lined up with the logo */
-@media screen and (max-width:1200px){.aai-top{height:auto!important;flex-wrap:wrap!important;row-gap:0!important}.aai-top .aai-home{height:calc(4.6*var(--hu))!important}.aai-top .doors{order:9;flex:1 0 100%;margin:0 0 0 calc(-.6rem - 1px);padding-bottom:calc(.45*var(--hu))}}
+/* below that, the tabs take a second row whose first tab starts where the seal starts, so the tool name always shows */
+@media screen and (max-width:1999px){.aai-top{height:auto!important;flex-wrap:wrap!important;row-gap:0!important}.aai-top .aai-home{height:calc(4.6*var(--hu))!important}.aai-top .doors{order:9;flex:1 0 100%;margin:0 0 0 calc(-.6rem - 1px);padding-bottom:calc(.45*var(--hu))}.aai-top .doors .door{padding-left:.6rem!important;padding-right:.6rem!important}}
 /* end one header */
 </style>
 </head>
