@@ -1077,6 +1077,8 @@ function drawIf() {
   for (let k = 0; k < N; k++) { const m = D.months[k]; if (m.endsWith('-01') && +m.slice(0, 4) % 10 === 0) o += `<text x="${X(k).toFixed(1)}" y="${H - .2 * R}" text-anchor="middle">${m.slice(0, 4)}</text>`; }
   o += `<text x="${l}" y="${.7 * R}" style="fill:var(--ink);font-weight:600">${esc(f.lab)}</text><text x="${l}" y="${1.8 * R}">Copper: months when ${esc(f.what)}. Grey: recessions.</text>${cut ? `<text x="${l}" y="${2.9 * R}">${esc(cut)}</text>` : ''}`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = o;
+  // the three heading lines never run past the chart: a line too long for a narrow window is set just small enough to fit
+  svg.querySelectorAll('text').forEach((t) => { if (+t.getAttribute('y') > 3 * R) return; const room = W - l - 4, w = t.getComputedTextLength(); if (w > room) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * room / w).toFixed(2) + 'px'; });
   const f0 = A.findIndex((v) => v != null); let inN = 0, allN = 0; for (let k = f0; k < N; k++) { if (A[k] == null) continue; allN++; if (f.when(k)) inN++; }
   $('#ifcnt').innerHTML = `<b>${Math.round(inN / (allN || 1) * 100)}%</b><span>of the months since ${yr(f0)} met this “if”, shaded copper. The next panels show what followed.</span>`;
 }
