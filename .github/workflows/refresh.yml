@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main           # build from the newest main, not the commit that queued this run (a queued run used to miss the run before it)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -33,10 +35,24 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - name: Save the new data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           git config user.name "economic-rhythm-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json economic-rhythm-standalone.html
-          git diff --cached --quiet || git commit -m "Data refresh $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
-          git push
+          # data.json and the standalone are rebuilt on every run, so two runs always touch the same lines.
+          # If something landed on main while this run was building, start again from the newest main
+          # instead of failing on a merge conflict (Dec 23, 2026).
+          for try in 1 2 3; do
+            git add data.json economic-rhythm-standalone.html
+            if git diff --cached --quiet; then echo "Nothing new to save"; exit 0; fi
+            git commit -q -m "Data refresh $(date -u +%Y-%m-%d)"
+            if git pull --rebase origin main && git push; then exit 0; fi
+            echo "main moved while this run was building; rebuilding from the newest main (try $try)"
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python -u pipeline/build.py
+          done
+          echo "Could not save the new data after 3 tries"
+          exit 1
